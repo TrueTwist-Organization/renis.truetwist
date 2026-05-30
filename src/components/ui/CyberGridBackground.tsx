@@ -16,8 +16,8 @@ export const CyberGridBackground = () => {
           className="w-full h-[200%] origin-bottom"
           style={{
             backgroundImage: `
-              linear-gradient(to right, rgba(234, 88, 12, 0.2) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(234, 88, 12, 0.2) 1px, transparent 1px)
+              linear-gradient(to right, rgba(144, 224, 239, 0.2) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(144, 224, 239, 0.2) 1px, transparent 1px)
             `,
             backgroundSize: "40px 40px",
             transform: "rotateX(75deg) translateY(-50%)",
@@ -38,8 +38,8 @@ export const CyberGridBackground = () => {
           className="w-full h-[200%] origin-top"
           style={{
             backgroundImage: `
-              linear-gradient(to right, rgba(234, 88, 12, 0.2) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(234, 88, 12, 0.2) 1px, transparent 1px)
+              linear-gradient(to right, rgba(144, 224, 239, 0.2) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(144, 224, 239, 0.2) 1px, transparent 1px)
             `,
             backgroundSize: "40px 40px",
             transform: "rotateX(-75deg) translateY(0%)",
@@ -49,7 +49,7 @@ export const CyberGridBackground = () => {
       </div>
 
       {/* Central Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-32 bg-orange-600/10 blur-[120px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-32 bg-forest/10 blur-[120px]" />
     </div>
   );
 };

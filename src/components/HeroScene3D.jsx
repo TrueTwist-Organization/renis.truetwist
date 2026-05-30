@@ -2,8 +2,8 @@ import { useRef, useEffect, useCallback } from 'react';
 import './HeroScene3D.css';
 
 /* ── Website palette ── */
-const TEAL  = '#f97316';
-const BLUE  = '#ea580c';
+const TEAL  = '#90e0ef';
+const BLUE  = '#62b8cc';
 const BG    = 'transparent';
 
 /* ── 7 service tiles ── */
@@ -94,7 +94,7 @@ export default function HeroScene3D() {
       const alpha = s.a * (0.3 + 0.2 * Math.sin(t * s.blink));
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r * 0.8, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(249, 115, 22, ${alpha.toFixed(2)})`;
+      ctx.fillStyle = `rgba(93,202,165, ${alpha.toFixed(2)})`;
       ctx.fill();
     }
 
@@ -133,7 +133,7 @@ export default function HeroScene3D() {
     ctx.shadowBlur  = 20;
     ctx.shadowColor = TEAL;
     const grd = ctx.createRadialGradient(CX, CY, 0, CX, CY, 0.65 * SCALE);
-    grd.addColorStop(0, 'rgba(249,115,22,0.15)');
+    grd.addColorStop(0, 'rgba(93,202,165,0.15)');
     grd.addColorStop(1, 'transparent');
     ctx.fillStyle = grd;
     ctx.beginPath();
@@ -187,7 +187,7 @@ export default function HeroScene3D() {
       ctx.fill();
 
       /* card border */
-      ctx.strokeStyle = `rgba(249,115,22,${0.15 + depth * 0.2})`;
+      ctx.strokeStyle = `rgba(93,202,165,${0.15 + depth * 0.2})`;
       ctx.lineWidth   = 1 * sc;
       rrect(ctx, sx - tw/2, sy - th/2, tw, th, 12 * sc);
       ctx.stroke();
@@ -253,7 +253,7 @@ export default function HeroScene3D() {
     rotatedFaces.sort((a, b) => b.nz - a.nz);
 
     ctx.save();
-    ctx.shadowColor = 'rgba(234, 88, 12, 0.1)';
+    ctx.shadowColor = 'rgba(144, 224, 239, 0.1)';
     ctx.shadowBlur  = 15;
 
     for (const face of rotatedFaces) {
@@ -265,7 +265,7 @@ export default function HeroScene3D() {
       ctx.closePath();
       ctx.fillStyle   = face.col;
       ctx.fill();
-      ctx.strokeStyle = `rgba(234, 88, 12, 0.25)`;
+      ctx.strokeStyle = `rgba(144, 224, 239, 0.25)`;
       ctx.lineWidth   = 1;
       ctx.stroke();
     }
@@ -273,18 +273,18 @@ export default function HeroScene3D() {
     /* AI text on front face */
     const fc = corners[4].sx + (corners[5].sx - corners[4].sx) * 0.5;
     const fy = corners[4].sy + (corners[6].sy - corners[4].sy) * 0.5;
-    ctx.fillStyle    = '#ea580c';
+    ctx.fillStyle    = '#62b8cc';
     ctx.font         = `900 ${cubeS * 0.55}px Outfit,Inter,sans-serif`;
     ctx.textAlign    = 'center';
     ctx.textBaseline = 'middle';
     ctx.shadowBlur   = 8;
-    ctx.shadowColor  = 'rgba(234, 88, 12, 0.2)';
+    ctx.shadowColor  = 'rgba(144, 224, 239, 0.2)';
     ctx.fillText('AI', fc, fy);
 
     /* top glow */
     ctx.globalAlpha = 0.15 + 0.05 * Math.sin(t * 1.2);
     const topGrd = ctx.createRadialGradient(cx, cy - cubeS, 0, cx, cy - cubeS, cubeS * 1.4);
-    topGrd.addColorStop(0, 'rgba(249,115,22,0.2)');
+    topGrd.addColorStop(0, 'rgba(93,202,165,0.2)');
     topGrd.addColorStop(1, 'transparent');
     ctx.fillStyle = topGrd;
     ctx.beginPath();
@@ -297,7 +297,7 @@ export default function HeroScene3D() {
     ctx.save();
     ctx.globalAlpha = 0.05 + 0.02 * Math.sin(t * 1.4);
     const beamGrd = ctx.createLinearGradient(cx, cy - cubeS * 1.5, cx, cy - cubeS * 4.5);
-    beamGrd.addColorStop(0, 'rgba(249,115,22,0.3)');
+    beamGrd.addColorStop(0, 'rgba(93,202,165,0.3)');
     beamGrd.addColorStop(1, 'transparent');
     ctx.fillStyle = beamGrd;
     ctx.beginPath();

@@ -6,13 +6,13 @@ import { ThreeDHelixPortfolio } from '../components/ui/ThreeDHelixPortfolio';
 import './Portfolio.css';
 
 const defaultProjects = [
-  { id: 1, title: 'AI Neural Core', category: 'AI', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2070&auto=format&fit=crop', desc: 'Advanced neural network processing system for real-time analytics.' },
-  { id: 2, title: 'Quantum SaaS', category: 'Web', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2070&auto=format&fit=crop', desc: 'Enterprise-grade cloud platform with quantum-encrypted security.' },
-  { id: 3, title: 'SwiftPay Mobile', category: 'Mobile', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2070&auto=format&fit=crop', desc: 'Next-gen fintech mobile application with biometric authentication.' },
-  { id: 4, title: 'RoboLogistics', category: 'Software', image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2070&auto=format&fit=crop', desc: 'Autonomous warehouse management system using multi-agent AI.' },
-  { id: 5, title: 'Aether Design', category: 'UI/UX', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?q=80&w=2070&auto=format&fit=crop', desc: 'High-fidelity design system for a global aerospace corporation.' },
-  { id: 6, title: 'BioScan Pro', category: 'Software', image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop', desc: 'Medical diagnostics platform with AI-assisted imaging analysis.' },
-  { id: 7, title: 'CyberGuard OS', category: 'Software', image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop', desc: 'Military-grade cybersecurity operating system for secure facilities.' }
+  { id: 1, title: 'Helix Code Studio', category: 'Web', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop', desc: 'Custom cloud-native React & Next.js compiler environment with virtual terminal containers.' },
+  { id: 2, title: 'Aura Compiler Tool', category: 'Software', image: 'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=2070&auto=format&fit=crop', desc: 'High-performance Rust compiler and code bundler for next-gen JS/TS frameworks.' },
+  { id: 3, title: 'GitGateway Hub', category: 'Software', image: 'https://images.unsplash.com/photo-1618401471353-b98aedd07871?q=80&w=2070&auto=format&fit=crop', desc: 'Distributed Git repository orchestration server designed for massive enterprise codebases.' },
+  { id: 4, title: 'Vortex Async ORM', category: 'Software', image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop', desc: 'Type-safe database toolchain and database query mapper for Node.js backend services.' },
+  { id: 5, title: 'Nova Code Copilot', category: 'AI', image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop', desc: 'LLM-powered code completion agent and static vulnerability scanner trained on secure repositories.' },
+  { id: 6, title: 'Apex UI Library', category: 'UI/UX', image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=2070&auto=format&fit=crop', desc: 'Highly accessible, modular, and customizable React component kit built on top of Tailwind CSS.' },
+  { id: 7, title: 'Sentinel Kubernetes OS', category: 'Software', image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2070&auto=format&fit=crop', desc: 'Kubernetes cluster monitor dashboard and telemetry aggregator with AI anomaly alerts.' }
 ];
 
 const categories = ['All', 'Web', 'Mobile', 'Software', 'AI', 'UI/UX'];
@@ -22,16 +22,28 @@ const Portfolio = () => {
   const [projects, setProjects] = useState([]);
 
   React.useEffect(() => {
-    const saved = localStorage.getItem('tt_portfolio_v2');
+    const saved = localStorage.getItem('tt_portfolio_v3');
+    let parsed = null;
     if (saved) {
       try {
-        setProjects(JSON.parse(saved));
-      } catch (e) {
-        setProjects(defaultProjects);
-      }
-    } else {
-      setProjects(defaultProjects);
+        parsed = JSON.parse(saved);
+      } catch (e) { }
     }
+
+    if (!parsed || (parsed.length === 7 && parsed[0].title === 'AI Neural Core')) {
+      localStorage.setItem('tt_portfolio_v3', JSON.stringify(defaultProjects));
+      setProjects(defaultProjects);
+    } else {
+      setProjects(parsed);
+    }
+
+    // Disable aggressive global scroll snapping to allow smooth free-scrolling
+    const originalScrollSnap = document.documentElement.style.scrollSnapType;
+    document.documentElement.style.scrollSnapType = 'none';
+
+    return () => {
+      document.documentElement.style.scrollSnapType = originalScrollSnap;
+    };
   }, []);
 
   const filteredProjects = filter === 'All'
@@ -45,12 +57,12 @@ const Portfolio = () => {
       <ThreeDHelixPortfolio projects={filteredProjects} />
 
       {/* Testimonials */}
-      <section className="testimonials py-24 bg-[#0a0a0b] relative overflow-hidden">
+      <section className="testimonials py-24 bg-[#050510]/50 relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="container relative z-10">
           <div className="section-title text-center mb-16">
             <span className="badge mb-4">REVIEWS</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#ffffff]">
               Partner <span className="highlight">Testimonials</span>
             </h2>
           </div>
@@ -74,22 +86,22 @@ const Portfolio = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: i * 0.2 }}
-                className="testim-card bg-white/5 backdrop-blur-md p-12 rounded-[40px] border border-white/10 hover:border-orange-500/20 transition-all group relative overflow-hidden"
+                className="testim-card bg-white/[0.02] backdrop-blur-md p-12 rounded-[40px] border border-white/10 shadow-xl hover:shadow-2xl hover:border-[#a78bfa]/30 transition-all group relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 p-8 opacity-10">
-                  <Star size={80} className="text-orange-500" />
+                <div className="absolute top-0 right-0 p-8 opacity-[0.05]">
+                  <Star size={80} className="text-[#a78bfa]" />
                 </div>
                 <div className="stars flex gap-1 mb-8">
-                  {[1, 2, 3, 4, 5].map(s => <Star key={s} size={18} className="text-orange-500 fill-orange-500" />)}
+                  {[1, 2, 3, 4, 5].map(s => <Star key={s} size={18} className="text-[#a78bfa] fill-[#a78bfa]" />)}
                 </div>
-                <p className="text-stone-200 text-xl italic leading-relaxed mb-10 relative z-10">"{client.text}"</p>
+                <p className="text-slate-300 text-xl italic leading-relaxed mb-10 relative z-10">"{client.text}"</p>
                 <div className="flex items-center gap-5">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-orange-500/20">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#a78bfa] to-[#818cf8] flex items-center justify-center text-[#ffffff] font-black text-xl shadow-lg shadow-[#a78bfa]/20">
                     {client.name[0]}
                   </div>
                   <div>
-                    <h4 className="text-white text-lg font-bold">{client.name}</h4>
-                    <span className="text-orange-500 text-xs font-black uppercase tracking-widest">{client.role}</span>
+                    <h4 className="text-[#ffffff] text-lg font-bold">{client.name}</h4>
+                    <span className="text-[#818cf8] text-xs font-black uppercase tracking-widest">{client.role}</span>
                   </div>
                 </div>
               </motion.div>

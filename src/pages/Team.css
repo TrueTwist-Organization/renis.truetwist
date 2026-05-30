@@ -6,7 +6,7 @@
 .team-hero {
   padding: 160px 0 100px;
   background-color: var(--bg-light);
-  background-image: linear-gradient(rgba(8, 8, 8, 0.9), rgba(16, 16, 16, 0.94)), url('https://images.unsplash.com/photo-1522071901873-411886a10004?q=80&w=2070&auto=format&fit=crop');
+  background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1522071901873-411886a10004?q=80&w=2070&auto=format&fit=crop');
   background-attachment: fixed;
   background-size: cover;
   background-position: center;
@@ -25,14 +25,14 @@
   font-weight: 900;
   margin-bottom: 15px;
   letter-spacing: -2px;
-  color: var(--text-primary);
+  color: #000000 !important;
 }
 
 .team-hero-content .lead {
   font-size: 1.4rem;
   max-width: 800px;
   margin: 0 auto;
-  color: var(--text-muted);
+  color: #222222 !important;
   line-height: 1.6;
 }
 

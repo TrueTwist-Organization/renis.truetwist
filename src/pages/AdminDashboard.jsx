@@ -87,7 +87,7 @@ const AdminDashboard = () => {
   });
 
   const [portfolio, setPortfolio] = useState(() => {
-    const saved = localStorage.getItem('tt_portfolio_v2');
+    const saved = localStorage.getItem('tt_portfolio_v3');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -146,7 +146,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('tt_portfolio_v2', JSON.stringify(portfolio));
+      localStorage.setItem('tt_portfolio_v3', JSON.stringify(portfolio));
     } catch (e) {
       console.error("Failed to save portfolio to localStorage", e);
     }
@@ -567,7 +567,7 @@ const AdminDashboard = () => {
           <div className="header-actions">
             <button 
               className="btn-outline-small" 
-              style={{ padding: '5px 10px', fontSize: '0.7rem', color: '#00e8ff', borderColor: '#00e8ff' }}
+              style={{ padding: '5px 10px', fontSize: '0.7rem', color: '#90e0ef', borderColor: '#90e0ef' }}
               onClick={() => {
                 if(window.confirm("This will clear all custom data and restore defaults. Proceed?")) {
                    localStorage.clear();
@@ -705,10 +705,10 @@ const AdminDashboard = () => {
                             </td>
                             <td>
                               {blog.status === 'Draft' && (
-                                <button className="btn-link" style={{ marginRight: '10px', color: '#00e8ff' }} onClick={() => handlePublishDraft(blog.id)}>Publish</button>
+                                <button className="btn-link" style={{ marginRight: '10px', color: '#90e0ef' }} onClick={() => handlePublishDraft(blog.id)}>Publish</button>
                               )}
                               <button className="btn-link" style={{ marginRight: '10px' }} onClick={() => handleEditBlog(blog)}>Edit</button>
-                              <button className="btn-link" style={{ color: '#00e8ff' }} onClick={() => handleDeleteBlog(blog.id)}>Delete</button>
+                              <button className="btn-link" style={{ color: '#90e0ef' }} onClick={() => handleDeleteBlog(blog.id)}>Delete</button>
                             </td>
                           </tr>
                         );
@@ -822,7 +822,7 @@ const AdminDashboard = () => {
                             <td className="font-medium text-dark">{review.name || 'Anonymous'}</td>
                             <td className="text-muted">{review.company || 'N/A'}</td>
                             <td>
-                              <div style={{ display: 'flex', color: '#00e8ff' }}>
+                              <div style={{ display: 'flex', color: '#90e0ef' }}>
                                 {[...Array(Number(review.rating) || 5)].map((_, idx) => <Star key={idx} size={14} fill="currentColor" />)}
                               </div>
                             </td>
@@ -833,10 +833,10 @@ const AdminDashboard = () => {
                             </td>
                             <td>
                               {review.status === 'Pending Review' && (
-                                <button className="btn-link" style={{ marginRight: '10px', color: '#00e8ff' }} onClick={() => handlePublishReview(review.id)}>Publish</button>
+                                <button className="btn-link" style={{ marginRight: '10px', color: '#90e0ef' }} onClick={() => handlePublishReview(review.id)}>Publish</button>
                               )}
                               <button className="btn-link" style={{ marginRight: '10px' }} onClick={() => handleEditReview(review)}>Edit</button>
-                              <button className="btn-link" style={{ color: '#00e8ff' }} onClick={() => handleDeleteReview(review.id)}>Delete</button>
+                              <button className="btn-link" style={{ color: '#90e0ef' }} onClick={() => handleDeleteReview(review.id)}>Delete</button>
                             </td>
                           </tr>
                         );
@@ -872,8 +872,8 @@ const AdminDashboard = () => {
                             key={idx}
                             size={24}
                             style={{ cursor: 'pointer', transition: 'all 0.2s' }}
-                            fill={idx < reviewForm.rating ? "#00e8ff" : "transparent"}
-                            color={idx < reviewForm.rating ? "#00e8ff" : "rgba(0, 232, 255, 0.35)"}
+                            fill={idx < reviewForm.rating ? "#90e0ef" : "transparent"}
+                            color={idx < reviewForm.rating ? "#90e0ef" : "rgba(144, 224, 239, 0.35)"}
                             onClick={() => setReviewForm({ ...reviewForm, rating: idx + 1 })}
                           />
                         ))}
@@ -955,7 +955,7 @@ const AdminDashboard = () => {
                           </td>
                           <td>
                             <button className="btn-link" style={{ marginRight: '10px' }} onClick={() => handleEditProject(project)}>Edit</button>
-                            <button className="btn-link" style={{ color: '#00e8ff' }} onClick={() => handleDeleteProject(project.id)}>Delete</button>
+                            <button className="btn-link" style={{ color: '#90e0ef' }} onClick={() => handleDeleteProject(project.id)}>Delete</button>
                           </td>
                         </tr>
                       ))}
@@ -1049,11 +1049,11 @@ const AdminDashboard = () => {
                 <div className="gallery-admin-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '20px' }}>
                   {/* Custom Uploaded Images */}
                   {(gallery || []).map((item) => (
-                    <div key={item.id} className="gallery-admin-item" style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', background: '#000000', border: '1px solid rgba(0, 232, 255, 0.35)' }}>
+                    <div key={item.id} className="gallery-admin-item" style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', background: '#000000', border: '1px solid rgba(144, 224, 239, 0.35)' }}>
                       <img src={item.url} alt={item.title} style={{ width: '100%', height: '150px', objectFit: 'cover' }} />
                       <button 
                         onClick={() => handleDeleteGalleryItem(item.id, false)}
-                        style={{ position: 'absolute', top: '10px', right: '10px', background: '#000000', color: '#00e8ff', border: '1px solid #00e8ff', borderRadius: '50%', width: '30px', height: '30px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                        style={{ position: 'absolute', top: '10px', right: '10px', background: '#000000', color: '#90e0ef', border: '1px solid #90e0ef', borderRadius: '50%', width: '30px', height: '30px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
                       >
                         <Trash2 size={16} />
                       </button>
@@ -1065,11 +1065,11 @@ const AdminDashboard = () => {
 
                   {/* Default Static Images */}
                   {defaultImages.filter(img => !deletedDefaultImages.includes(img.id)).map((item) => (
-                    <div key={`default-${item.id}`} className="gallery-admin-item default-item" style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', background: '#000000', opacity: 0.8, border: '1px solid rgba(0, 232, 255, 0.45)' }}>
+                    <div key={`default-${item.id}`} className="gallery-admin-item default-item" style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', background: '#000000', opacity: 0.8, border: '1px solid rgba(144, 224, 239, 0.45)' }}>
                       <img src={item.url} alt={item.title} style={{ width: '100%', height: '150px', objectFit: 'cover' }} />
                       <button 
                         onClick={() => handleDeleteGalleryItem(item.id, true)}
-                        style={{ position: 'absolute', top: '10px', right: '10px', background: '#000000', color: '#00e8ff', border: '1px solid #00e8ff', borderRadius: '50%', width: '30px', height: '30px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                        style={{ position: 'absolute', top: '10px', right: '10px', background: '#000000', color: '#90e0ef', border: '1px solid #90e0ef', borderRadius: '50%', width: '30px', height: '30px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
                       >
                         <Trash2 size={16} />
                       </button>

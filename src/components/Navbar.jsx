@@ -38,7 +38,7 @@ const Navbar = () => {
       <div className="main-bar">
         <div className="container main-bar-content">
           <Link to="/" className="logo">
-            <img src={logo} alt="TRUE TRUST" />
+            <img src={logo} alt="TRUE TWIST" />
           </Link>
 
           <ul className="nav-links nav-links-main">
@@ -50,7 +50,7 @@ const Navbar = () => {
             >
               <Link to="/services" className="nav-link-item" onClick={closeMenus}>Services <ChevronDown size={14} /></Link>
               <div className="megamenu">
-                <div className="container megamenu-grid">
+                <div className="megamenu-grid">
                   <div className="megamenu-column">
                     <h4>Web &amp; Design</h4>
                     <Link to="/services/3d-animated-website" onClick={closeMenus}>3D Animated Website</Link>
@@ -67,8 +67,6 @@ const Navbar = () => {
                   </div>
                   <div className="megamenu-column promo-col">
                     <div className="promo-card">
-                      <h3>Transform Your Business</h3>
-                      <p>Explore our AI-driven solutions for the modern enterprise.</p>
                       <Link to="/services" className="promo-link" onClick={closeMenus}>View All Services →</Link>
                     </div>
                   </div>
@@ -109,22 +107,11 @@ const Navbar = () => {
             </div>
             <div className={`mobile-submenu-wrapper ${isMobileServicesOpen ? 'open' : ''}`}>
               <ul className="mobile-submenu">
-                <li className="submenu-category">Web &amp; Design</li>
                 <li><Link to="/services/3d-animated-website" onClick={closeMenus}>3D Animated Website</Link></li>
                 <li><Link to="/services/website-poster-designing" onClick={closeMenus}>Website &amp; Poster Designing</Link></li>
-                
-                <li className="submenu-category">Marketing &amp; Media</li>
                 <li><Link to="/services/marketing-automation" onClick={closeMenus}>Marketing Automation</Link></li>
                 <li><Link to="/services/video-story-marketing" onClick={closeMenus}>Video Story Marketing</Link></li>
-                
-                <li className="submenu-category">AI &amp; Cinema</li>
                 <li><Link to="/services/ai-short-film" onClick={closeMenus}>AI Short Film</Link></li>
-
-                <li>
-                  <Link to="/services" className="mobile-all-services-link" onClick={closeMenus}>
-                    View All Services →
-                  </Link>
-                </li>
               </ul>
             </div>
           </li>

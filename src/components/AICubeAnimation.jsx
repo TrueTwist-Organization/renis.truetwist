@@ -61,20 +61,20 @@ const styles = `
     position: absolute;
     width: 120px;
     height: 120px;
-    border: 1px solid rgba(249, 115, 22, 0.4);
+    border: 1px solid rgba(93,202,165, 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'Orbitron', monospace;
     font-weight: 800;
     font-size: 34px;
-    color: #f97316;
-    text-shadow: 0 0 15px rgba(249, 115, 22, 0.6);
+    color: #90e0ef;
+    text-shadow: 0 0 15px rgba(93,202,165, 0.6);
     background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     backface-visibility: visible;
-    box-shadow: inset 0 0 25px rgba(249, 115, 22, 0.15);
+    box-shadow: inset 0 0 25px rgba(93,202,165, 0.15);
   }
 
   .face-front  { transform: translateZ(60px); }
@@ -82,7 +82,7 @@ const styles = `
   .face-right  { transform: rotateY(90deg) translateZ(60px); font-size: 26px; }
   .face-left   { transform: rotateY(-90deg) translateZ(60px); font-size: 26px; }
   .face-top    { transform: rotateX(90deg) translateZ(60px); font-size: 24px; }
-  .face-bottom { transform: rotateX(-90deg) translateZ(60px); border-color: rgba(249, 115, 22, 0.1); background: rgba(255, 255, 255, 0.1); box-shadow: none; }
+  .face-bottom { transform: rotateX(-90deg) translateZ(60px); border-color: rgba(93,202,165, 0.1); background: rgba(255, 255, 255, 0.1); box-shadow: none; }
 
   /* --- CUBE INNER GLOW --- */
   .cube::before {
@@ -91,7 +91,7 @@ const styles = `
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     width: 60px; height: 60px;
-    background: #f97316;
+    background: #90e0ef;
     border-radius: 50%;
     filter: blur(30px);
     opacity: 0.6;
@@ -119,7 +119,7 @@ const styles = `
     width: 220px;
     height: 24px;
     border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(249, 115, 22, 0.3) 0%, rgba(249, 115, 22, 0.08) 40%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(93,202,165, 0.3) 0%, rgba(93,202,165, 0.08) 40%, transparent 70%);
     animation: platformPulse 3s ease-in-out infinite;
     margin-bottom: -6px;
   }
@@ -128,17 +128,17 @@ const styles = `
     width: 180px;
     height: 16px;
     border-radius: 50%;
-    border: 2px solid rgba(249, 115, 22, 0.4);
+    border: 2px solid rgba(93,202,165, 0.4);
     background: transparent;
     animation: ringPulse 3s ease-in-out infinite;
-    box-shadow: 0 0 15px rgba(249, 115, 22, 0.2), inset 0 0 10px rgba(249, 115, 22, 0.2);
+    box-shadow: 0 0 15px rgba(93,202,165, 0.2), inset 0 0 10px rgba(93,202,165, 0.2);
   }
 
   .platform-ring2 {
     width: 130px;
     height: 10px;
     border-radius: 50%;
-    border: 1px solid rgba(249, 115, 22, 0.2);
+    border: 1px solid rgba(93,202,165, 0.2);
     background: transparent;
     margin-top: 5px;
     animation: ringPulse 3s ease-in-out infinite 0.4s;
@@ -149,8 +149,8 @@ const styles = `
     50% { opacity: 1; transform: scaleX(1.1); }
   }
   @keyframes ringPulse {
-    0%, 100% { border-color: rgba(249, 115, 22, 0.2); box-shadow: 0 0 10px rgba(249, 115, 22, 0.1); }
-    50% { border-color: rgba(249, 115, 22, 0.5); box-shadow: 0 0 20px rgba(249, 115, 22, 0.3); }
+    0%, 100% { border-color: rgba(93,202,165, 0.2); box-shadow: 0 0 10px rgba(93,202,165, 0.1); }
+    50% { border-color: rgba(93,202,165, 0.5); box-shadow: 0 0 20px rgba(93,202,165, 0.3); }
   }
 
   /* --- SVG LINES --- */
@@ -172,11 +172,11 @@ const styles = `
 
   .panel-inner {
     background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(249, 115, 22, 0.2);
+    border: 1px solid rgba(93,202,165, 0.2);
     border-radius: 16px;
     padding: 12px 18px;
     min-width: 120px;
-    box-shadow: 0 8px 32px rgba(249, 115, 22, 0.08);
+    box-shadow: 0 8px 32px rgba(93,202,165, 0.08);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -187,16 +187,16 @@ const styles = `
   }
 
   .panel:hover .panel-inner {
-    border-color: rgba(249, 115, 22, 0.6);
+    border-color: rgba(93,202,165, 0.6);
     background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 14px 40px rgba(249, 115, 22, 0.2);
+    box-shadow: 0 14px 40px rgba(93,202,165, 0.2);
     transform: scale(1.12) translateY(-6px);
   }
 
   .panel-icon {
     font-size: 22px;
     line-height: 1;
-    filter: drop-shadow(0 2px 4px rgba(249, 115, 22, 0.2));
+    filter: drop-shadow(0 2px 4px rgba(93,202,165, 0.2));
     transition: transform 0.3s ease;
   }
   
@@ -216,7 +216,7 @@ const styles = `
 
   .panel-subtitle-anim {
     font-size: 10px;
-    color: #f97316;
+    color: #90e0ef;
     font-family: 'Rajdhani', sans-serif;
     text-align: center;
     text-transform: uppercase;
@@ -250,17 +250,17 @@ const styles = `
     transform: translateX(-50%);
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(249, 115, 22, 0.3);
+    border: 1px solid rgba(93,202,165, 0.3);
     padding: 8px 24px;
     border-radius: 50px;
     font-family: 'Rajdhani', sans-serif;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #f97316;
+    color: #90e0ef;
     text-transform: uppercase;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 8px 24px rgba(93,202,165, 0.15);
   }
 `;
 
@@ -287,7 +287,7 @@ export default function AICubeAnimation() {
 
             {/* Outer ambient glow ring */}
             <ellipse cx={centerX} cy={centerY} rx="160" ry="45" fill="none"
-              stroke="#f97316" strokeWidth="1.5" strokeOpacity="0.1" filter="url(#lineGlow)" />
+              stroke="#90e0ef" strokeWidth="1.5" strokeOpacity="0.1" filter="url(#lineGlow)" />
 
             {services.map((s) => {
               const rad = toRad(s.angle);
@@ -298,10 +298,10 @@ export default function AICubeAnimation() {
               return (
                 <g key={s.id}>
                   <line x1={px} y1={py} x2={ex} y2={ey}
-                    stroke="#f97316" strokeWidth="1.2" strokeOpacity="0.25"
+                    stroke="#90e0ef" strokeWidth="1.2" strokeOpacity="0.25"
                     strokeDasharray="4 4" />
-                  <circle cx={ex} cy={ey} r="3" fill="#f97316" opacity="0.4" filter="url(#lineGlow)" />
-                  <circle cx={px} cy={py} r="2" fill="#f97316" opacity="0.3" />
+                  <circle cx={ex} cy={ey} r="3" fill="#90e0ef" opacity="0.4" filter="url(#lineGlow)" />
+                  <circle cx={px} cy={py} r="2" fill="#90e0ef" opacity="0.3" />
                 </g>
               );
             })}

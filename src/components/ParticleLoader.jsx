@@ -1,319 +1,94 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
 
-class Particle {
-  constructor() {
-    this.pos = { x: 0, y: 0 };
-    this.vel = { x: 0, y: 0 };
-    this.acc = { x: 0, y: 0 };
-    this.target = { x: 0, y: 0 };
-    this.closeEnoughTarget = 100;
-    this.maxSpeed = 1.0;
-    this.maxForce = 0.1;
-    this.particleSize = 10;
-    this.isKilled = false;
-    this.startColor = { r: 0, g: 0, b: 0 };
-    this.targetColor = { r: 0, g: 0, b: 0 };
-    this.colorWeight = 0;
-    this.colorBlendRate = 0.01;
-  }
+const codeTemplates = [
+  "import { useState, useEffect } from 'react';",
+  "const [status, setStatus] = useState('idle');",
+  "const api = axios.create({ baseURL: '/api' });",
+  "app.use(express.json());",
+  "app.use('/v1', apiRouter);",
+  "const PORT = process.env.PORT || 8080;",
+  "server.listen(PORT, () => console.log('OK'));",
+  "const model = tf.sequential();",
+  "model.add(tf.layers.dense({ units: 100 }));",
+  "model.compile({ optimizer: 'sgd', loss: 'mse' });",
+  "const scene = new THREE.Scene();",
+  "const camera = new THREE.PerspectiveCamera(75);",
+  "const mesh = new THREE.Mesh(geometry, material);",
+  "scene.add(mesh);",
+  "const gl = canvas.getContext('webgl2');",
+  "shaderProgram = gl.createProgram();",
+  "gl.attachShader(shaderProgram, vertShader);",
+  "gl.linkProgram(shaderProgram);",
+  "git commit -m 'build: optimization pass'",
+  "npm run build --workspace=core",
+  "webpack --config webpack.prod.js",
+  "docker build -t truetwist-service .",
+  "kubectl apply -f deployment.yaml",
+  "kubectl rollout status deployment/api",
+  "Database cluster synchronization [SUCCESS]",
+  "Connecting socket server protocol @ port 5050",
+  "Encrypting payload payload_data using SHA-256",
+  "Compiling tailwind.css utilities...",
+  "Bundling assets for production build...",
+  "Static site generation completed in 410ms",
+  "const hash = crypto.createHash('sha256').digest('hex');",
+  "export default function App() {",
+  "const theme = useTheme();",
+  "const classes = useStyles(theme);",
+  "const dispatch = useDispatch();",
+  "dispatch({ type: 'LOAD_SYSTEM_DATA' });",
+  "res.status(200).send({ success: true });",
+  "const client = new Client({ connectionString });",
+  "await client.connect();",
+  "const res = await client.query('SELECT * FROM users');",
+  "class NeuralNetwork extends nn.Module {",
+  "def __init__(self): super(NeuralNetwork, self).__init__()",
+  "self.conv1 = nn.Conv2d(1, 32, 3, 1)",
+  "def forward(self, x): return x",
+  "optimizer = optim.Adadelta(model.parameters(), lr=1.0)",
+  "scheduler = StepLR(optimizer, step_size=1, gamma=0.7)",
+  "for epoch in range(1, epochs + 1): train(model, device)",
+  "loss.backward(); optimizer.step()",
+  "logger.info('API call received at endpoint /health')",
+  "warning: Deprecated API usage in module node-sass",
+  "Resolved dependencies successfully [184 packages]",
+  "Extracting node_modules/react-dom/index.js",
+  "Transforming ES6 class fields helper syntax",
+  "Warming up neural core layer weights...",
+  "Loaded dataset tensor representation [1000, 28, 28]"
+];
 
-  move() {
-    let proximityMult = 1;
-    const distance = Math.sqrt(Math.pow(this.pos.x - this.target.x, 2) + Math.pow(this.pos.y - this.target.y, 2));
+function ScrollingCode({ color }) {
+  const [lines, setLines] = useState([]);
 
-    if (distance < this.closeEnoughTarget) {
-      proximityMult = distance / this.closeEnoughTarget;
+  useEffect(() => {
+    const initial = [];
+    for (let i = 0; i < 35; i++) {
+      initial.push(codeTemplates[Math.floor(Math.random() * codeTemplates.length)]);
     }
+    setLines(initial);
 
-    const towardsTarget = {
-      x: this.target.x - this.pos.x,
-      y: this.target.y - this.pos.y,
-    };
+    const interval = setInterval(() => {
+      const newLine = codeTemplates[Math.floor(Math.random() * codeTemplates.length)];
+      setLines((prev) => {
+        const next = [...prev.slice(1), newLine];
+        return next;
+      });
+    }, 110); // Auto-scroll every 110ms
 
-    const magnitude = Math.sqrt(towardsTarget.x * towardsTarget.x + towardsTarget.y * towardsTarget.y);
-    if (magnitude > 0) {
-      towardsTarget.x = (towardsTarget.x / magnitude) * this.maxSpeed * proximityMult;
-      towardsTarget.y = (towardsTarget.y / magnitude) * this.maxSpeed * proximityMult;
-    }
+    return () => clearInterval(interval);
+  }, []);
 
-    const steer = {
-      x: towardsTarget.x - this.vel.x,
-      y: towardsTarget.y - this.vel.y,
-    };
-
-    const steerMagnitude = Math.sqrt(steer.x * steer.x + steer.y * steer.y);
-    if (steerMagnitude > 0) {
-      steer.x = (steer.x / steerMagnitude) * this.maxForce;
-      steer.y = (steer.y / steerMagnitude) * this.maxForce;
-    }
-
-    this.acc.x += steer.x;
-    this.acc.y += steer.y;
-
-    this.vel.x += this.acc.x;
-    this.vel.y += this.acc.y;
-    this.pos.x += this.vel.x;
-    this.pos.y += this.vel.y;
-    this.acc.x = 0;
-    this.acc.y = 0;
-  }
-
-  draw(ctx, drawAsPoints) {
-    if (this.colorWeight < 1.0) {
-      this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate, 1.0);
-    }
-
-    const currentColor = {
-      r: Math.round(this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight),
-      g: Math.round(this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight),
-      b: Math.round(this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight),
-    };
-
-    ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`;
-    if (drawAsPoints) {
-      ctx.fillRect(this.pos.x, this.pos.y, 2, 2);
-    } else {
-      ctx.beginPath();
-      ctx.arc(this.pos.x, this.pos.y, this.particleSize / 2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  kill(width, height) {
-    if (!this.isKilled) {
-      const randomPos = this.generateRandomPos(width / 2, height / 2, (width + height) / 2);
-      this.target.x = randomPos.x;
-      this.target.y = randomPos.y;
-
-      this.startColor = {
-        r: this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight,
-        g: this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight,
-        b: this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight,
-      };
-      this.targetColor = { r: 0, g: 0, b: 0 };
-      this.colorWeight = 0;
-      this.isKilled = true;
-    }
-  }
-
-  generateRandomPos(x, y, mag) {
-    const randomX = Math.random() * 1000;
-    const randomY = Math.random() * 500;
-    const direction = { x: randomX - x, y: randomY - y };
-    const magnitude = Math.sqrt(direction.x * direction.x + direction.y * direction.y);
-    if (magnitude > 0) {
-      direction.x = (direction.x / magnitude) * mag;
-      direction.y = (direction.y / magnitude) * mag;
-    }
-    return { x: x + direction.x, y: y + direction.y };
-  }
+  return (
+    <pre className="font-mono text-[9px] sm:text-[11px] leading-relaxed text-center whitespace-pre select-none pointer-events-none" style={{ color }}>
+      {lines.join("\n")}
+    </pre>
+  );
 }
 
-import logoImg from '../assets/logo.png';
-
-export function ParticleTextEffect({ words = ["TRUETWIST"], onComplete }) {
-  const canvasRef = useRef(null);
-  const animationRef = useRef();
-  const particlesRef = useRef([]);       // logo particles
-  const subtitleParticlesRef = useRef([]); // subtitle particles (separate pool)
-  const frameCountRef = useRef(0);
-  const wordIndexRef = useRef(0);
-  const mouseRef = useRef({ x: 0, y: 0, isPressed: false, isRightClick: false });
-
-  const pixelSteps = 3;
-  const drawAsPoints = true;
-
-  const logoColors = [
-    { r: 234, g: 88,  b: 12  }, // Brand Orange
-    { r: 249, g: 115, b: 22  }, // Orange 500
-    { r: 251, g: 146, b: 60  }, // Orange 400
-    { r: 253, g: 186, b: 116 }, // Orange 300
-  ];
-
-  const generateRandomPos = (x, y, mag) => {
-    const randomX = Math.random() * 1000;
-    const randomY = Math.random() * 500;
-    const direction = { x: randomX - x, y: randomY - y };
-    const magnitude = Math.sqrt(direction.x * direction.x + direction.y * direction.y);
-    if (magnitude > 0) {
-      direction.x = (direction.x / magnitude) * mag;
-      direction.y = (direction.y / magnitude) * mag;
-    }
-    return { x: x + direction.x, y: y + direction.y };
-  };
-
-  // ── Phase 1: Logo from image ───────────────────────────────────────────────
-  const nextWord = (word, canvas) => {
-    const img = new Image();
-    img.src = logoImg;
-    img.onload = () => {
-      const offscreenCanvas = document.createElement("canvas");
-      offscreenCanvas.width = canvas.width;
-      offscreenCanvas.height = canvas.height;
-      const offscreenCtx = offscreenCanvas.getContext("2d");
-
-      // Draw logo centered in the top 60% of canvas
-      const scale = Math.min(canvas.width / img.width, (canvas.height * 0.50) / img.height) * 0.9;
-      const w = img.width * scale;
-      const h = img.height * scale;
-      const xOffset = (canvas.width - w) / 2;
-      // Center it in top 60%, with a small top padding
-      const yOffset = (canvas.height * 0.60 - h) / 2 + canvas.height * 0.02;
-
-      offscreenCtx.drawImage(img, xOffset, yOffset, w, h);
-
-      const imageData = offscreenCtx.getImageData(0, 0, canvas.width, canvas.height);
-      const pixels = imageData.data;
-
-      const particles = particlesRef.current;
-      let particleIndex = 0;
-
-      const coordsIndexes = [];
-      for (let i = 0; i < pixels.length; i += pixelSteps * 4) {
-        coordsIndexes.push(i);
-      }
-      // shuffle
-      for (let i = coordsIndexes.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [coordsIndexes[i], coordsIndexes[j]] = [coordsIndexes[j], coordsIndexes[i]];
-      }
-
-      for (const coordIndex of coordsIndexes) {
-        const alpha = pixels[coordIndex + 3];
-        if (alpha > 50) {
-          const x = (coordIndex / 4) % canvas.width;
-          const y = Math.floor(coordIndex / 4 / canvas.width);
-          const randomColor = logoColors[Math.floor(Math.random() * logoColors.length)];
-
-          let particle;
-          if (particleIndex < particles.length) {
-            particle = particles[particleIndex];
-            particle.isKilled = false;
-            particleIndex++;
-          } else {
-            particle = new Particle();
-            const randomPos = generateRandomPos(canvas.width / 2, canvas.height / 2, (canvas.width + canvas.height) / 2);
-            particle.pos.x = randomPos.x;
-            particle.pos.y = randomPos.y;
-            particle.maxSpeed = Math.random() * 8 + 5;
-            particle.maxForce = particle.maxSpeed * 0.08;
-            particle.particleSize = Math.random() * 4 + 4;
-            particle.colorBlendRate = Math.random() * 0.03 + 0.01;
-            particles.push(particle);
-          }
-
-          particle.startColor = {
-            r: particle.startColor.r + (particle.targetColor.r - particle.startColor.r) * particle.colorWeight,
-            g: particle.startColor.g + (particle.targetColor.g - particle.startColor.g) * particle.colorWeight,
-            b: particle.startColor.b + (particle.targetColor.b - particle.startColor.b) * particle.colorWeight,
-          };
-          particle.targetColor = randomColor;
-          particle.colorWeight = 0;
-          particle.target.x = x;
-          particle.target.y = y;
-        }
-      }
-
-      for (let i = particleIndex; i < particles.length; i++) {
-        particles[i].kill(canvas.width, canvas.height);
-      }
-    };
-  };
-
-  // ── Phase 2: Subtitle text as particles ────────────────────────────────────
-  const spawnSubtitleParticles = (canvas) => {
-    const offscreen = document.createElement("canvas");
-    offscreen.width = canvas.width;
-    offscreen.height = canvas.height;
-    const ctx2 = offscreen.getContext("2d");
-
-    const isMobile = canvas.width < 768;
-    const fontSize = isMobile ? 22 : Math.max(16, Math.round(canvas.width * 0.022));
-    ctx2.font = `700 ${fontSize}px 'Inter', 'Outfit', sans-serif`;
-    ctx2.textAlign = "center";
-    ctx2.textBaseline = "middle";
-    ctx2.letterSpacing = isMobile ? "0.2em" : "0.45em";
-    ctx2.fillStyle = "#ffffff";
-
-    // Multi-line support for mobile
-    const textY = canvas.height * 0.68;
-    const lines = isMobile 
-      ? ["WHERE IDEAS", "MEET THEIR", "TRUETWIST"] 
-      : ["WHERE IDEAS MEET THEIR TRUETWIST"];
-
-    lines.forEach((line, i) => {
-      const lineY = isMobile ? textY + (i * fontSize * 1.8) : textY;
-      ctx2.fillText(line, canvas.width / 2, lineY);
-    });
-
-    if (!isMobile) {
-      // Draw thin divider lines only on desktop for a cleaner mobile look
-      const text = "WHERE IDEAS MEET THEIR TRUETWIST";
-      const textWidth = Math.min(ctx2.measureText(text).width + 40, canvas.width * 0.6);
-      ctx2.fillRect(canvas.width / 2 - textWidth / 2, textY - fontSize - 5, textWidth, 1);
-      ctx2.fillRect(canvas.width / 2 - textWidth / 2, textY + fontSize + 5, textWidth, 1);
-    }
-
-    const imageData = ctx2.getImageData(0, 0, canvas.width, canvas.height);
-    const pixels = imageData.data;
-
-    const subParticles = subtitleParticlesRef.current;
-
-    const coords = [];
-    for (let i = 0; i < pixels.length; i += 4) {
-      if (pixels[i + 3] > 30) coords.push(i);
-    }
-    // shuffle
-    for (let i = coords.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [coords[i], coords[j]] = [coords[j], coords[i]];
-    }
-
-    // Orange palette for subtitle
-    const subtitleColors = [
-      { r: 234, g: 88,  b: 12  }, // Brand Orange
-      { r: 249, g: 115, b: 22  }, // Orange 500
-      { r: 251, g: 146, b: 60  }, // Orange 400
-      { r: 253, g: 186, b: 116 }, // Orange 300
-    ];
-
-    let idx = 0;
-    for (const ci of coords) {
-      const x = (ci / 4) % canvas.width;
-      const y = Math.floor(ci / 4 / canvas.width);
-      const color = subtitleColors[Math.floor(Math.random() * subtitleColors.length)];
-
-      let p;
-      if (idx < subParticles.length) {
-        p = subParticles[idx];
-        p.isKilled = false;
-        idx++;
-      } else {
-        p = new Particle();
-        // Start from random edge positions
-        const fromX = Math.random() > 0.5 ? -50 : canvas.width + 50;
-        p.pos.x = fromX;
-        p.pos.y = canvas.height * 0.68 + (Math.random() - 0.5) * 40;
-        p.maxSpeed = Math.random() * 6 + 4;
-        p.maxForce = p.maxSpeed * 0.09;
-        p.particleSize = Math.random() * 3 + 2;
-        p.colorBlendRate = Math.random() * 0.04 + 0.02;
-        subParticles.push(p);
-      }
-      p.startColor = { r: 100, g: 100, b: 100 };
-      p.targetColor = color;
-      p.colorWeight = 0;
-      p.target.x = x;
-      p.target.y = y;
-    }
-    for (let i = idx; i < subParticles.length; i++) {
-      subParticles[i].kill(canvas.width, canvas.height);
-    }
-
-  };
-
-  const [isFading, setIsFading] = React.useState(false);
-
+export function ParticleTextEffect({ onComplete }) {
+  const [progress, setProgress] = useState(0);
+  const [isFading, setIsFading] = useState(false);
 
   const handleComplete = () => {
     setIsFading(true);
@@ -322,83 +97,195 @@ export function ParticleTextEffect({ words = ["TRUETWIST"], onComplete }) {
     }, 800);
   };
 
-  const animate = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Draw logo particles
-    const particles = particlesRef.current;
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.move();
-      p.draw(ctx, drawAsPoints);
-      if (p.isKilled) {
-        if (p.pos.x < 0 || p.pos.x > canvas.width || p.pos.y < 0 || p.pos.y > canvas.height) {
-          particles.splice(i, 1);
-        }
-      }
-    }
-
-    // Draw subtitle particles
-    const subParticles = subtitleParticlesRef.current;
-    for (let i = subParticles.length - 1; i >= 0; i--) {
-      const p = subParticles[i];
-      p.move();
-      p.draw(ctx, true);
-      if (p.isKilled) {
-        if (p.pos.x < 0 || p.pos.x > canvas.width || p.pos.y < 0 || p.pos.y > canvas.height) {
-          subParticles.splice(i, 1);
-        }
-      }
-    }
-
-    frameCountRef.current++;
-
-    // Spawn subtitle particles after logo has mostly formed (~3s at 60fps)
-    if (frameCountRef.current === 180) {
-      spawnSubtitleParticles(canvas);
-    }
-
-    // Auto-complete after full display time
-    if (frameCountRef.current === 500) {
-      handleComplete();
-    }
-
-    animationRef.current = requestAnimationFrame(animate);
-  };
-
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    let currentProgress = 0;
+    const interval = setInterval(() => {
+      currentProgress += 0.005;
+      if (currentProgress >= 1) {
+        setProgress(1);
+        clearInterval(interval);
+        setTimeout(() => {
+          handleComplete();
+        }, 400);
+      } else {
+        setProgress(currentProgress);
+      }
+    }, 16);
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    nextWord(words[0], canvas);
-    animate();
-
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      nextWord(words[wordIndexRef.current], canvas);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-      window.removeEventListener('resize', handleResize);
-    };
+    return () => clearInterval(interval);
   }, []);
 
+  let statusText = "[BOOT] npm run start:production";
+  if (progress > 0.15) statusText = "[SYSTEM] Connecting database cluster @ node-us-east-1";
+  if (progress > 0.3) statusText = "[BUILD] Compiling CSS Modules & Tailwind utilities";
+  if (progress > 0.45) statusText = "[SERVICE] Hydrating React DOM & state providers";
+  if (progress > 0.6) statusText = "[AI] Warming up neural network engine weights";
+  if (progress > 0.75) statusText = "[SECURITY] Verifying SSL handshake & auth tokens";
+  if (progress > 0.9) statusText = "[READY] Optimizing WebGL viewport rendering...";
+  if (progress >= 1.0) statusText = "[ONLINE] System core running. Welcome to True Twist.";
+
   return (
-    <div className={`fixed inset-0 z-[9999] bg-black transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`}>
-      <canvas ref={canvasRef} className="w-full h-full" />
+    <div
+      className={`fixed inset-0 z-[9999] preloader-container flex flex-col items-center justify-center ${
+        isFading ? "fade-zoom-blur pointer-events-none" : ""
+      }`}
+    >
+      <style>{`
+        .preloader-container {
+          background: #050510;
+          color: #ffffff;
+          transform-origin: center center;
+          font-family: 'Outfit', sans-serif;
+        }
+
+        .preloader-container::after {
+          content: " ";
+          display: block;
+          position: absolute;
+          top: 0; left: 0; bottom: 0; right: 0;
+          background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%), 
+                      linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+          z-index: 9999;
+          background-size: 100% 3px, 3px 100%;
+          pointer-events: none;
+        }
+
+        .fade-zoom-blur {
+          animation: zoomBlurFadeOut 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes zoomBlurFadeOut {
+          0% {
+            transform: scale(1);
+            filter: blur(0px);
+            opacity: 1;
+          }
+          100% {
+            transform: scale(1.08);
+            filter: blur(15px);
+            opacity: 0;
+          }
+        }
+
+        .code-bg-container {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          z-index: 0;
+          pointer-events: none;
+          mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.05) 75%);
+          -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.05) 75%);
+          opacity: 0.9;
+        }
+
+        .glow-title {
+          text-shadow: 0 0 15px rgba(167, 139, 250, 0.4), 0 0 35px rgba(129, 140, 248, 0.2);
+          animation: titlePulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titlePulse {
+          0% {
+            text-shadow: 0 0 15px rgba(167, 139, 250, 0.35), 0 0 30px rgba(129, 140, 248, 0.15);
+            letter-spacing: 0.08em;
+          }
+          100% {
+            text-shadow: 0 0 25px rgba(167, 139, 250, 0.6), 0 0 50px rgba(129, 140, 248, 0.3);
+            letter-spacing: 0.15em;
+          }
+        }
+
+        .progress-bar-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #818cf8, #a78bfa);
+          border-radius: 9999px;
+          box-shadow: 0 0 12px rgba(167, 139, 250, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.4);
+          position: relative;
+        }
+
+        .progress-bar-fill::after {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; bottom: 0; right: 0;
+          background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.45) 50%,
+            rgba(255, 255, 255, 0) 100%
+          );
+          animation: progressScan 1.8s linear infinite;
+          background-size: 60% 100%;
+          background-repeat: no-repeat;
+        }
+
+        @keyframes progressScan {
+          0% { background-position: -200% 0; }
+          100% { background-position: 300% 0; }
+        }
+      `}</style>
+
+      {/* Central Scrolling Code Background directly behind text */}
+      <div className="code-bg-container">
+        <ScrollingCode color="rgba(167, 139, 250, 0.14)" />
+      </div>
+
+      {/* Main content wrapper */}
+      <div className="flex flex-col items-center text-center max-w-xl w-full px-6 relative z-10">
+        
+        {/* Cybernetic Circle Loader */}
+        <div className="relative w-28 h-28 mb-10 flex items-center justify-center">
+          <div className="absolute w-12 h-12 rounded-full bg-gradient-to-tr from-[#818cf8] to-[#a78bfa] opacity-15 blur-md animate-pulse" />
+          <div className="absolute w-8 h-8 rounded-full bg-gradient-to-tr from-[#818cf8] to-[#a78bfa] shadow-[0_0_15px_rgba(167,139,250,0.6)] animate-pulse" />
+          <div className="absolute w-24 h-24 rounded-full border-2 border-dashed border-[#a78bfa]/40 animate-[spin_12s_linear_infinite]" />
+          <div className="absolute w-20 h-20 rounded-full border-2 border-transparent border-t-[#818cf8] border-b-[#818cf8] animate-[spin_2s_linear_infinite]" />
+          <div className="absolute w-14 h-14 rounded-full border border-transparent border-l-[#a78bfa] border-r-[#a78bfa] animate-[spin_1.5s_linear_infinite_reverse]" />
+        </div>
+
+        {/* Brand Logo Text */}
+        <h1 className="text-5xl sm:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] to-[#818cf8] mb-3 font-heading glow-title">
+          TRUE TWIST
+        </h1>
+
+        {/* Subtitle */}
+        <p className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#a0a0c0] mb-2 uppercase">
+          DEVELOPMENT STUDIO
+        </p>
+
+        {/* Version */}
+        <p className="text-[10px] sm:text-xs text-[#818cf8]/70 tracking-widest mb-10">
+          Version 1.02
+        </p>
+
+        {/* Progress Bar Container */}
+        <div className="w-full max-w-sm mb-6">
+          {/* Progress Bar Track */}
+          <div className="w-full h-[6px] bg-purple-500/10 rounded-full border border-purple-500/15 overflow-hidden mb-3 relative">
+            <div 
+              className="progress-bar-fill"
+              style={{ width: `${progress * 100}%` }}
+            />
+          </div>
+
+          {/* Percentage */}
+          <p className="font-heading font-bold text-sm text-[#a78bfa] mb-4">
+            {Math.round(progress * 100)}%
+          </p>
+
+          {/* IT Status Logs */}
+          <p className="text-[10px] sm:text-xs text-[#a0a0c0]/70 font-mono h-4 overflow-hidden truncate">
+            {statusText}
+          </p>
+        </div>
+      </div>
+
+      {/* Copyright Footer */}
+      <div className="absolute bottom-8 left-0 right-0 text-center px-4">
+        <p className="text-[10px] sm:text-xs text-[#a0a0c0]/40 tracking-wider">
+          Copyright © 2026 True Twist Development Studio. All Rights Reserved.
+        </p>
+      </div>
     </div>
   );
 }
-

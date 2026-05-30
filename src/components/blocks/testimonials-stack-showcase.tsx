@@ -183,7 +183,7 @@ export function AwardsVariant() {
             </CardTransformed>
 
             <CardTransformed
-              className="items-start justify-evenly border-none bg-orange-600/80 text-secondary backdrop-blur-md"
+              className="items-start justify-evenly border-none bg-forest/80 text-secondary backdrop-blur-md"
               arrayLength={4}
               index={1}
             >

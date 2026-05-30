@@ -42,9 +42,9 @@ export const CircularTestimonials = ({
   fontSizes = {},
 }: CircularTestimonialsProps) => {
   const colorName = colors.name ?? "#fff";
-  const colorDesignation = colors.designation ?? "#f97316";
+  const colorDesignation = colors.designation ?? "#90e0ef";
   const colorTestimony = colors.testimony ?? "#e5e5e5";
-  const colorArrowBg = colors.arrowBackground ?? "#ea580c";
+  const colorArrowBg = colors.arrowBackground ?? "#62b8cc";
   const colorArrowFg = colors.arrowForeground ?? "#fff";
   const colorArrowHoverBg = colors.arrowHoverBackground ?? "#fff";
 
@@ -213,36 +213,36 @@ export const CircularTestimonials = ({
               exit="exit"
               transition={{ duration: 0.28, ease: "easeInOut" }}
             >
-              <p style={{
-                fontWeight: 700,
-                fontSize: "1.25rem",
+              <p className="sr-skip" style={{
+                fontWeight: 800,
+                fontSize: "1.75rem",
                 color: colorName,
-                marginBottom: "0.15rem",
+                marginBottom: "0.25rem",
                 lineHeight: 1.3,
               }}>
                 {activeTestimonial.name}
               </p>
-              <p style={{
-                fontSize: "0.85rem",
+              <p className="sr-skip" style={{
+                fontSize: "1.05rem",
                 color: colorDesignation,
-                fontWeight: 600,
+                fontWeight: 700,
                 letterSpacing: "0.05em",
                 textTransform: "uppercase",
-                marginBottom: "0.85rem",
+                marginBottom: "1rem",
               }}>
                 {activeTestimonial.designation}
               </p>
-              <p style={{
+              <p className="sr-skip" style={{
                 color: colorTestimony,
-                fontSize: "0.95rem",
-                lineHeight: 1.75,
+                fontSize: "1.35rem",
+                lineHeight: 1.8,
                 margin: 0,
               }}>
                 {activeTestimonial.quote.split(" ").map((word, i) => (
                   <motion.span
                     key={i}
-                    initial={{ filter: "blur(6px)", opacity: 0 }}
-                    animate={{ filter: "blur(0px)", opacity: 1 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.18, ease: "easeInOut", delay: 0.018 * i }}
                     style={{ display: "inline-block" }}
                   >
@@ -294,7 +294,7 @@ export const CircularTestimonials = ({
                     border: "none",
                     cursor: "pointer",
                     padding: 0,
-                    backgroundColor: i === activeIndex ? "#ea580c" : "rgba(255,255,255,0.25)",
+                    backgroundColor: i === activeIndex ? "#62b8cc" : "rgba(255,255,255,0.25)",
                     transition: "all 0.3s ease",
                     flexShrink: 0,
                   }}

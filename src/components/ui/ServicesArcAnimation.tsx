@@ -108,7 +108,7 @@ const ServiceArcCard = ({ item, index, total, morphValue, rotateValue, parallaxV
       <Link
         to={item.href}
         className={cn(
-          'flex flex-col h-full w-full overflow-hidden rounded-3xl border border-white/10 bg-[#101012]/80 backdrop-blur-2xl shadow-2xl transition-all duration-500 group-hover:border-orange-500/40',
+          'flex flex-col h-full w-full overflow-hidden rounded-3xl border border-white/10 bg-[#101012]/80 backdrop-blur-2xl shadow-2xl transition-all duration-500 group-hover:border-teal/40',
         )}
       >
         <div className="relative h-1/2 overflow-hidden">
@@ -120,19 +120,19 @@ const ServiceArcCard = ({ item, index, total, morphValue, rotateValue, parallaxV
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#101012] via-transparent to-transparent opacity-80" />
           {item.icon && (
-            <div className="absolute bottom-4 left-4 text-orange-500 drop-shadow-[0_0_8px_rgba(234,88,12,0.6)]">
+            <div className="absolute bottom-4 left-4 text-teal drop-shadow-[0_0_8px_rgba(144, 224, 239,0.6)]">
               {React.cloneElement(item.icon as React.ReactElement<{ size: number }>, { size: isMobile ? 24 : 32 })}
             </div>
           )}
         </div>
         <div className="relative flex flex-grow flex-col justify-between p-4 md:p-6">
           <div className="text-left">
-            <h3 className="text-sm md:text-xl font-bold text-white transition-colors group-hover:text-orange-400 line-clamp-2">{item.title}</h3>
+            <h3 className="text-sm md:text-xl font-bold text-white transition-colors group-hover:text-mint line-clamp-2">{item.title}</h3>
             <p className="mt-2 line-clamp-2 text-[10px] md:text-xs leading-relaxed text-stone-400 group-hover:text-stone-300">{item.description}</p>
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-4">
-            <span className="text-[8px] md:text-[10px] font-bold text-orange-500/80 uppercase tracking-widest">Learn More</span>
-            <Plus className="h-4 w-4 text-orange-400" />
+            <span className="text-[8px] md:text-[10px] font-bold text-teal/80 uppercase tracking-widest">Learn More</span>
+            <Plus className="h-4 w-4 text-mint" />
           </div>
         </div>
         

@@ -72,13 +72,11 @@ export const ScrollRobot = () => {
   const [isGesturing, setIsGesturing] = useState(false);
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [showOverlay, setShowOverlay] = useState(true);
-  const overlayActive = useRef(true);
 
   useEffect(() => {
     if (isMuted && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-    } else if (!isMuted && activeText && !overlayActive.current) {
+    } else if (!isMuted && activeText) {
       speakText(activeText);
     }
   }, [isMuted]);
@@ -94,7 +92,7 @@ export const ScrollRobot = () => {
 
       // Sensitive human interaction backup (runs only if browser autoplay MEI is blocked initially)
       const backupTrigger = () => {
-        if (!window.speechSynthesis.speaking && !isMuted && !overlayActive.current) {
+        if (!window.speechSynthesis.speaking && !isMuted) {
           speakText(activeText);
         }
         window.removeEventListener('click', backupTrigger);
@@ -201,9 +199,7 @@ export const ScrollRobot = () => {
 
   useEffect(() => {
     // Unconditional automatic narration play on mount / section snap!
-    if (!overlayActive.current) {
-      speakText(activeText);
-    }
+    speakText(activeText);
 
     return () => {
       if ('speechSynthesis' in window) {
@@ -302,7 +298,7 @@ export const ScrollRobot = () => {
               className="w-full h-full object-contain pointer-events-none drop-shadow-2xl"
               style={{
                 mixBlendMode: 'screen',
-                filter: 'hue-rotate(205deg) saturate(2.2) contrast(1.15) brightness(1.1) drop-shadow(0px 10px 20px rgba(234, 88, 12, 0.55))',
+                filter: 'hue-rotate(205deg) saturate(2.2) contrast(1.15) brightness(1.1) drop-shadow(0px 10px 20px rgba(144, 224, 239, 0.55))',
                 rotateZ: useTransform(smoothVelocity, [-3000, 0, 3000], [-18, 0, 18]), // Banks heavily in scroll direction!
                 scaleY: useTransform(smoothVelocity, [-3000, 0, 3000], [0.85, 1, 0.85]), // Mechanically squashes down!
                 scaleX: useTransform(smoothVelocity, [-3000, 0, 3000], [1.12, 1, 1.12]), // Bulges outwards!
@@ -351,8 +347,8 @@ export const ScrollRobot = () => {
                 ease: "easeInOut"
               }}
             >
-              <div className="w-full h-full rounded-full border border-orange-500/40 flex items-center justify-center shadow-[0_0_12px_rgba(249,115,22,0.3)] bg-orange-500/5">
-                <div className="w-[50%] h-[50%] rounded-full border border-orange-500/60 animate-ping" />
+              <div className="w-full h-full rounded-full border border-teal/40 flex items-center justify-center shadow-[0_0_12px_rgba(93,202,165,0.3)] bg-teal/5">
+                <div className="w-[50%] h-[50%] rounded-full border border-teal/60 animate-ping" />
               </div>
             </motion.div>
 
@@ -378,14 +374,14 @@ export const ScrollRobot = () => {
                 ease: "easeInOut"
               }}
             >
-              <div className="w-full h-full rounded-full border border-orange-500/40 flex items-center justify-center shadow-[0_0_12px_rgba(249,115,22,0.3)] bg-orange-500/5">
-                <div className="w-[50%] h-[50%] rounded-full border border-orange-500/60 animate-ping" />
+              <div className="w-full h-full rounded-full border border-teal/40 flex items-center justify-center shadow-[0_0_12px_rgba(93,202,165,0.3)] bg-teal/5">
+                <div className="w-[50%] h-[50%] rounded-full border border-teal/60 animate-ping" />
               </div>
             </motion.div>
 
             {/* Enhanced Smooth Propulsion Burner */}
             <motion.div
-              className={`absolute -bottom-8 left-1/2 -translate-x-1/2 ${isMobile ? 'w-6 h-12' : 'w-12 h-24'} bg-orange-500/60 blur-2xl rounded-full -z-10`}
+              className={`absolute -bottom-8 left-1/2 -translate-x-1/2 ${isMobile ? 'w-6 h-12' : 'w-12 h-24'} bg-teal/60 blur-2xl rounded-full -z-10`}
               style={{
                 scaleY: useTransform(smoothVelocity, [-2000, 0, 2000], [3, 1, 3]),
                 opacity: useTransform(smoothVelocity, [-2000, 0, 2000], [0.9, 0.3, 0.9]),
@@ -406,7 +402,7 @@ export const ScrollRobot = () => {
                 {/* Glassmorphic Bubble (Clickable for instant manual speech activation) */}
                 <div
                   onClick={handleBubbleClick}
-                  className="bg-black/40 backdrop-blur-md border border-orange-500/30 rounded-xl p-2 w-[160px] shadow-2xl relative cursor-pointer hover:border-orange-500/60 active:scale-95 transition-all duration-200 group select-none text-center"
+                  className="bg-black/40 backdrop-blur-md border border-teal/30 rounded-xl p-2 w-[160px] shadow-2xl relative cursor-pointer hover:border-teal/60 active:scale-95 transition-all duration-200 group select-none text-center"
                 >
                   <p className="text-[8.5px] leading-snug font-medium text-stone-200">
                     {activeText}
@@ -417,23 +413,23 @@ export const ScrollRobot = () => {
                         e.stopPropagation(); // Avoid triggering replay on parent click!
                         setIsMuted(!isMuted);
                       }}
-                      className="hover:text-orange-400 transition-colors cursor-pointer"
+                      className="hover:text-mint transition-colors cursor-pointer"
                     >
                       {isMuted ? '🔇' : '🔊'}
                     </span>
-                    <span className="text-[7px] bg-orange-500/20 text-orange-400 px-1.5 py-0.2 rounded-full font-mono uppercase tracking-wider select-none">
+                    <span className="text-[7px] bg-teal/20 text-mint px-1.5 py-0.2 rounded-full font-mono uppercase tracking-wider select-none">
                       AI Voice
                     </span>
                   </div>
                   {/* Custom arrow tail pointing directly down to the robot's helmet */}
-                  <div className={`absolute bottom-[-4px] w-2 h-2 rotate-45 bg-black border-r border-b border-orange-500/30 z-10 ${isLeft ? 'left-[45px]' : 'right-[45px]'}`} />
+                  <div className={`absolute bottom-[-4px] w-2 h-2 rotate-45 bg-black border-r border-b border-teal/30 z-10 ${isLeft ? 'left-[45px]' : 'right-[45px]'}`} />
                 </div>
               </motion.div>
             )}
           </div>
 
           {/* Dynamic Glow Layer */}
-          <div className={`absolute ${isMobile ? 'right-[30px] w-20 h-20 top-[60px] blur-[30px]' : 'left-1/2 -translate-x-1/2 w-48 h-48 top-[100px] blur-[60px]'} bg-orange-500/10 rounded-full -z-20 pointer-events-none`} />
+          <div className={`absolute ${isMobile ? 'right-[30px] w-20 h-20 top-[60px] blur-[30px]' : 'left-1/2 -translate-x-1/2 w-48 h-48 top-[100px] blur-[60px]'} bg-teal/10 rounded-full -z-20 pointer-events-none`} />
         </motion.div>
       </motion.div>
 
@@ -446,7 +442,7 @@ export const ScrollRobot = () => {
           <div className="absolute left-1/2 -translate-x-1/2 w-[190px] bottom-[290px] pointer-events-auto">
             <div
               onClick={handleBubbleClick}
-              className="bg-black/95 backdrop-blur-xl border border-orange-500/30 rounded-2xl p-3 w-[190px] shadow-2xl relative cursor-pointer hover:border-orange-500/60 active:scale-95 transition-all duration-200 group select-none text-center"
+              className="bg-black/95 backdrop-blur-xl border border-teal/30 rounded-2xl p-3 w-[190px] shadow-2xl relative cursor-pointer hover:border-teal/60 active:scale-95 transition-all duration-200 group select-none text-center"
             >
               <p className="text-[11.5px] leading-normal font-semibold text-stone-200">
                 {activeText}
@@ -457,68 +453,20 @@ export const ScrollRobot = () => {
                     e.stopPropagation();
                     setIsMuted(!isMuted);
                   }}
-                  className="hover:text-orange-400 transition-colors cursor-pointer text-[12px]"
+                  className="hover:text-mint transition-colors cursor-pointer text-[12px]"
                 >
                   {isMuted ? '🔇' : '🔊'}
                 </span>
-                <span className="text-[7px] bg-orange-500/20 text-orange-400 px-1.5 py-0.2 rounded-full font-mono uppercase tracking-wider select-none">
+                <span className="text-[7px] bg-teal/20 text-mint px-1.5 py-0.2 rounded-full font-mono uppercase tracking-wider select-none">
                   AI Voice
                 </span>
               </div>
-              <div className="absolute bottom-[-4px] left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-black border-r border-b border-orange-500/30 z-10" />
+              <div className="absolute bottom-[-4px] left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-black border-r border-b border-teal/30 z-10" />
             </div>
           </div>
         </motion.div>
       )}
 
-      {/* Futuristic Immersive Entry Overlay (Restored exactly as requested!) */}
-      {showOverlay && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/95 backdrop-blur-2xl text-stone-200 p-4 md:p-6 select-none"
-        >
-          <div className="max-w-md w-[92%] md:w-full text-center space-y-4 md:space-y-8 p-5 md:p-8 rounded-2xl md:rounded-3xl border border-orange-500/20 bg-stone-950/80 shadow-2xl shadow-orange-500/5 relative overflow-hidden group">
-            {/* Glowing radial background */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(234,88,12,0.08),transparent_70%)] pointer-events-none" />
-
-            {/* Pulsing Robot Mascot image */}
-            <motion.img
-              src={robotMascot}
-              alt="Mascot Preview"
-              className="w-20 md:w-32 h-auto mx-auto drop-shadow-[0_0_30px_rgba(234,88,12,0.45)]"
-              style={{
-                mixBlendMode: 'screen',
-                filter: 'hue-rotate(205deg) saturate(2.2) contrast(1.15) brightness(1.1)'
-              }}
-              animate={{ y: [-6, 6, -6] }}
-              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            />
-
-            <div className="space-y-2 md:space-y-3">
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white uppercase font-mono leading-tight">
-                TrueTwist <span className="text-orange-500">Immersive Experience</span>
-              </h2>
-              <p className="text-[10.5px] md:text-xs text-stone-400 leading-relaxed max-w-sm mx-auto">
-                Welcome! Wake up your 3D Companion Robot Guide and activate the premium AI Male Voice narration.
-              </p>
-            </div>
-
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => {
-                overlayActive.current = false;
-                setShowOverlay(false);
-                speakText(activeText);
-              }}
-              className="w-full py-3 md:py-4 bg-orange-600 hover:bg-orange-500 text-white rounded-xl md:rounded-2xl text-[10.5px] md:text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-500/20 border border-orange-400/30 transition-all duration-300 relative overflow-hidden active:scale-95 cursor-pointer font-mono"
-            >
-              🤖 Wake Up Guide & Start
-            </motion.button>
-          </div>
-        </motion.div>
-      )}
 
     </>
   );

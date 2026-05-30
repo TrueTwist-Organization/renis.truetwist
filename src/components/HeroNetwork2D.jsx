@@ -14,12 +14,12 @@ import {
 import './HeroNetwork2D.css';
 
 const nodes = [
-  { key: 'software', Icon: Code, label: 'Software Dev', angle: 210, color: '#ea580c' },
-  { key: 'web', Icon: Monitor, label: 'Web Systems', angle: 270, color: '#f97316' },
+  { key: 'software', Icon: Code, label: 'Software Dev', angle: 210, color: '#62b8cc' },
+  { key: 'web', Icon: Monitor, label: 'Web Systems', angle: 270, color: '#90e0ef' },
   { key: 'uiux', Icon: SquareMousePointer, label: 'UI/UX Design', angle: 330, color: '#c2410c' },
   { key: 'mobile', Icon: Smartphone, label: 'Mobile Apps', angle: 0, color: '#fb923c' },
-  { key: 'cloud', Icon: CloudCog, label: 'Cloud Ops', angle: 45, color: '#f97316' },
-  { key: 'ai', Icon: BrainCircuit, label: 'AI Core', angle: 90, color: '#ea580c' },
+  { key: 'cloud', Icon: CloudCog, label: 'Cloud Ops', angle: 45, color: '#90e0ef' },
+  { key: 'ai', Icon: BrainCircuit, label: 'AI Core', angle: 90, color: '#62b8cc' },
   { key: 'cms', Icon: LayoutDashboard, label: 'CMS Hub', angle: 135, color: '#fdba74' },
 ];
 

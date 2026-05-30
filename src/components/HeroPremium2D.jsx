@@ -14,9 +14,9 @@ import {
 import './HeroPremium2D.css';
 
 const services = [
-  { id: 'ai', title: 'AI Automation', icon: <Cpu />, color: '#ea580c', top: '15%', left: '20%' },
-  { id: 'web', title: 'Web Systems', icon: <Code2 />, color: '#f97316', top: '25%', left: '70%' },
-  { id: 'cloud', title: 'Cloud Infrastructure', icon: <Cloud />, color: '#ea580c', top: '65%', left: '15%' },
+  { id: 'ai', title: 'AI Automation', icon: <Cpu />, color: '#62b8cc', top: '15%', left: '20%' },
+  { id: 'web', title: 'Web Systems', icon: <Code2 />, color: '#90e0ef', top: '25%', left: '70%' },
+  { id: 'cloud', title: 'Cloud Infrastructure', icon: <Cloud />, color: '#62b8cc', top: '65%', left: '15%' },
   { id: 'security', title: 'Cyber Security', icon: <ShieldCheck />, color: '#9a3412', top: '75%', left: '65%' },
   { id: 'data', title: 'Data Analytics', icon: <Database />, color: '#fb923c', top: '45%', left: '85%' },
   { id: 'devops', title: 'DevOps Flow', icon: <Layers />, color: '#fdba74', top: '50%', left: '5%' },

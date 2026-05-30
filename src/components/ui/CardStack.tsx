@@ -184,11 +184,11 @@ export function CardStack<T extends CardStackItem>({
         aria-label="Service cards"
       >
         <div
-          className="pointer-events-none absolute inset-x-0 top-6 mx-auto h-48 w-[70%] rounded-full bg-orange-500/10 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 top-6 mx-auto h-48 w-[70%] rounded-full bg-teal/10 blur-3xl"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-40 w-[76%] rounded-full bg-black/40 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-40 w-[76%] rounded-full bg-slate-200/60 blur-3xl"
           aria-hidden
         />
 
@@ -236,7 +236,7 @@ export function CardStack<T extends CardStackItem>({
                 <motion.div
                   key={String(item.id)}
                   className={cn(
-                    'absolute bottom-0 overflow-hidden rounded-2xl border-[6px] border-orange-500/80 shadow-2xl',
+                    'absolute bottom-0 overflow-hidden rounded-2xl border-[6px] border-teal/80 shadow-2xl',
                     'will-change-transform select-none',
                     isActive ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer',
                   )}
@@ -315,9 +315,9 @@ export function CardStack<T extends CardStackItem>({
               }}
               className={cn(
                 'flex h-11 w-11 items-center justify-center rounded-full',
-                'border border-white/15 bg-black/75 text-white shadow-lg backdrop-blur-sm transition',
-                'hover:border-orange-500 hover:bg-black/90 hover:text-orange-500 hover:scale-115 active:scale-95',
-                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500',
+                'border border-slate-200 bg-white/90 text-slate-900 shadow-lg backdrop-blur-sm transition',
+                'hover:border-teal hover:bg-white hover:text-teal hover:scale-115 active:scale-95',
+                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal',
                 'disabled:pointer-events-none disabled:opacity-35',
               )}
               aria-label="Previous service"
@@ -341,9 +341,9 @@ export function CardStack<T extends CardStackItem>({
               }}
               className={cn(
                 'flex h-11 w-11 items-center justify-center rounded-full',
-                'border border-white/15 bg-black/75 text-white shadow-lg backdrop-blur-sm transition',
-                'hover:border-orange-500 hover:bg-black/90 hover:text-orange-500 hover:scale-115 active:scale-95',
-                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500',
+                'border border-slate-200 bg-white/90 text-slate-900 shadow-lg backdrop-blur-sm transition',
+                'hover:border-teal hover:bg-white hover:text-teal hover:scale-115 active:scale-95',
+                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal',
                 'disabled:pointer-events-none disabled:opacity-35',
               )}
               aria-label="Next service"
@@ -366,7 +366,7 @@ export function CardStack<T extends CardStackItem>({
                   onClick={() => setActive(idx)}
                   className={cn(
                     'h-2 w-2 rounded-full transition',
-                    on ? 'bg-orange-500' : 'bg-stone-500 hover:bg-stone-400',
+                    on ? 'bg-teal' : 'bg-stone-500 hover:bg-stone-400',
                   )}
                   aria-label={`Go to ${it.title}`}
                 />
@@ -379,7 +379,7 @@ export function CardStack<T extends CardStackItem>({
                 href={activeItem.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-stone-400 transition hover:text-orange-400"
+                className="text-stone-400 transition hover:text-mint"
                 aria-label="Open link"
               >
                 <SquareArrowOutUpRight className="h-4 w-4" />
@@ -387,7 +387,7 @@ export function CardStack<T extends CardStackItem>({
             ) : (
               <Link
                 to={activeItem.href}
-                className="text-stone-400 transition hover:text-orange-400"
+                className="text-stone-400 transition hover:text-mint"
                 aria-label="Open service"
               >
                 <SquareArrowOutUpRight className="h-4 w-4" />
@@ -413,7 +413,7 @@ function DefaultFanCard({ item }: { item: CardStackItem }) {
             loading="lazy"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-stone-800 text-sm text-stone-400">
+          <div className="flex h-full w-full items-center justify-center bg-slate-100 text-sm text-slate-500">
             No image
           </div>
         )}

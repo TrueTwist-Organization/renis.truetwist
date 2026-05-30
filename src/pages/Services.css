@@ -1,6 +1,6 @@
 /* Services — black + layered orange / amber atmosphere */
 .services-page {
-  background: linear-gradient(180deg, #0a0a0a 0%, #121212 46%, #0d0d0d 100%);
+  background: var(--bg-white);
   color: var(--text-primary);
   min-height: 100vh;
   position: relative;
@@ -14,14 +14,22 @@
 }
 
 .services-header {
-  background-color: #0c0c0c;
-  background-image: linear-gradient(to right, rgba(5, 5, 5, 0.9), rgba(14, 14, 14, 0.88)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2070&auto=format&fit=crop');
+  background-color: var(--bg-light);
+  background-image: linear-gradient(to right, rgba(248, 250, 252, 0.95), rgba(255, 255, 255, 0.6)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2070&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.services-header h1 {
+  color: #000000 !important;
+}
+
+.services-header .header-subtitle {
+  color: #222222 !important;
 }
 
 .services-header::after {
@@ -29,24 +37,11 @@
 }
 
 .services-page::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 85% 55% at 8% 18%, rgba(234, 88, 12, 0.08) 0%, transparent 52%),
-    radial-gradient(ellipse 75% 50% at 92% 72%, rgba(234, 88, 12, 0.08) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(234, 88, 12, 0.08) 0%, transparent 48%);
+  display: none;
 }
 
 .services-page::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 95% 80% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+  display: none;
 }
 
 .services-list-section {
@@ -63,13 +58,11 @@
 
 /* Cards — glassmorphism on dark background */
 .service-detail-card {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(10, 5, 24, 0.95);
   padding: 30px; /* Grand desktop padding */
   border-radius: 20px; /* More rounded premium border-radius */
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   flex-direction: column;
@@ -85,7 +78,7 @@
   border-radius: inherit;
   background: linear-gradient(125deg,
       transparent 40%,
-      rgba(234, 88, 12, 0.06) 52%,
+      rgba(144, 224, 239, 0.06) 52%,
       transparent 65%);
   opacity: 0;
   transition: opacity 0.45s ease;
@@ -98,7 +91,7 @@
 
 .service-detail-card:hover {
   border-color: var(--accent-primary);
-  box-shadow: 0 25px 50px rgba(234, 88, 12, 0.18);
+  box-shadow: 0 20px 40px rgba(144, 224, 239, 0.15);
 }
 
 /* Shimmer sweep effect on hover */
@@ -111,7 +104,7 @@
   height: 200%;
   background: linear-gradient(45deg,
       transparent 45%,
-      rgba(234, 88, 12, 0.12) 50%,
+      rgba(144, 224, 239, 0.12) 50%,
       transparent 55%);
   transform: rotate(45deg);
   transition: all 0.6s ease;
@@ -149,15 +142,14 @@
 .sd-icon {
   width: 52px;
   height: 52px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(144, 224, 239, 0.08);
   color: var(--accent-primary);
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(144, 224, 239, 0.2);
   transition: transform 0.3s ease, background 0.3s ease;
 }
 
@@ -170,7 +162,7 @@
 
 .sd-header h2 {
   font-size: 1.4rem; /* Prominent title on desktop */
-  color: var(--text-white);
+  color: var(--text-primary);
   font-weight: 700;
   letter-spacing: -0.3px;
 }
@@ -178,7 +170,7 @@
 .sd-desc {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   margin-bottom: 16px;
   flex-grow: 1;
   font-weight: 500;
@@ -187,9 +179,9 @@
 .sd-features {
   margin-bottom: 20px;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(0, 0, 0, 0.02);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
 }
 
 .sd-features li {
@@ -198,7 +190,7 @@
   gap: 10px;
   margin-bottom: 6px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -222,7 +214,7 @@
   font-size: 0.9rem;
   background: transparent;
   border-radius: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(144, 224, 239, 0.3);
   transition: all 0.3s ease;
 }
 
@@ -259,9 +251,9 @@
 }
 
 .filter-btn {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.75);
+  background: var(--bg-white);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
   padding: 10px 24px;
   border-radius: 30px;
   font-size: 1rem;
@@ -269,7 +261,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .filter-btn:hover,
@@ -277,7 +269,7 @@
   background: var(--accent-primary);
   color: var(--text-on-brand);
   border-color: var(--accent-primary);
-  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.3);
+  box-shadow: 0 8px 24px rgba(144, 224, 239, 0.3);
 }
 
 /* Metadata tags for cards */
@@ -289,14 +281,14 @@
 
 .sd-tag {
   font-size: 0.75rem;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--accent-primary);
-  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  padding: 6px 14px;
   border-radius: 20px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
 }
 
 /* Development Process Section */
@@ -312,20 +304,19 @@
 }
 
 .process-step {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(10, 5, 24, 0.95);
   padding: 40px 30px;
   border-radius: 20px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
   transition: all 0.3s ease;
 }
 
 .process-step:hover {
   border-color: var(--accent-primary);
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(234, 88, 12, 0.15);
+  box-shadow: 0 15px 30px rgba(144, 224, 239, 0.15);
 }
 
 .step-num {
@@ -342,13 +333,13 @@
 .process-step h3 {
   font-size: 1.4rem;
   margin-bottom: 15px;
-  color: var(--text-white);
+  color: var(--text-primary);
   position: relative;
   z-index: 1;
 }
 
 .process-step p {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-muted);
   line-height: 1.6;
   font-size: 1rem;
 }
@@ -377,14 +368,7 @@
   }
 
   .sd-icon {
-    width: 42px; /* Smaller icon container */
-    height: 42px;
-    border-radius: 10px;
-  }
-  
-  .sd-icon svg {
-    width: 20px;
-    height: 20px;
+    display: none !important;
   }
 
   .sd-header h2 {

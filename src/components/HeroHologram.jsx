@@ -1,7 +1,7 @@
 import { useRef, useEffect, useCallback } from 'react';
 
-const TEAL  = '#f97316';
-const BLUE  = '#ea580c';
+const TEAL  = '#9bf6ff';
+const BLUE  = '#6bc8e8';
 const WHITE = '#ffedd5';
 
 /* ── Rotate vector around Y axis ── */
@@ -85,8 +85,8 @@ export default function HeroHologram() {
 
     /* ── outer ambient glow ── */
     const og = ctx.createRadialGradient(CX, CY, 0, CX, CY, S * 1.8);
-    og.addColorStop(0,   'rgba(249,115,22,0.03)');
-    og.addColorStop(0.5, 'rgba(234,88,12,0.02)');
+    og.addColorStop(0,   'rgba(93,202,165,0.03)');
+    og.addColorStop(0.5, 'rgba(155, 246, 255,0.02)');
     og.addColorStop(1,   'transparent');
     ctx.fillStyle = og;
     ctx.beginPath();
@@ -102,7 +102,7 @@ export default function HeroHologram() {
       const r = p.size * S * (0.8 + depth * 0.2);
       ctx.beginPath();
       ctx.arc(sx, sy, Math.max(r, 0.5), 0, Math.PI * 2);
-      ctx.fillStyle = depth > 0 ? `rgba(249,115,22,${(a * 0.4).toFixed(2)})` : `rgba(234,88,12,${(a * 0.2).toFixed(2)})`;
+      ctx.fillStyle = depth > 0 ? `rgba(93,202,165,${(a * 0.4).toFixed(2)})` : `rgba(155, 246, 255,${(a * 0.2).toFixed(2)})`;
       ctx.fill();
     }
 
@@ -187,8 +187,8 @@ export default function HeroHologram() {
     const glowAlphas = [0.06, 0.1, 0.18, 0.28];
     for (let g = 0; g < glowSizes.length; g++) {
       const gr = ctx.createRadialGradient(CX, CY + bob, 0, CX, CY + bob, S * glowSizes[g]);
-      gr.addColorStop(0,    `rgba(249,115,22,${glowAlphas[g] * 0.5})`);
-      gr.addColorStop(0.55, `rgba(234,88,12,${glowAlphas[g] * 0.2})`);
+      gr.addColorStop(0,    `rgba(93,202,165,${glowAlphas[g] * 0.5})`);
+      gr.addColorStop(0.55, `rgba(155, 246, 255,${glowAlphas[g] * 0.2})`);
       gr.addColorStop(1,    'transparent');
       ctx.fillStyle = gr;
       ctx.beginPath();
@@ -204,8 +204,8 @@ export default function HeroHologram() {
     const sg = ctx.createRadialGradient(CX - coreR * 0.28, CY + bob - coreR * 0.28, 0, CX, CY + bob, coreR);
     sg.addColorStop(0,    'rgba(255,255,255,0.98)');
     sg.addColorStop(0.35, 'rgba(255,237,213,0.9)');
-    sg.addColorStop(0.72, 'rgba(249,115,22,0.7)');
-    sg.addColorStop(1,    'rgba(234,88,12,0.4)');
+    sg.addColorStop(0.72, 'rgba(93,202,165,0.7)');
+    sg.addColorStop(1,    'rgba(155, 246, 255,0.4)');
     ctx.fillStyle = sg;
     ctx.beginPath();
     ctx.arc(CX, CY + bob, coreR, 0, Math.PI * 2);

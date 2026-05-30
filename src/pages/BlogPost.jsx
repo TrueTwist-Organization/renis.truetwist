@@ -138,7 +138,7 @@ const BlogPost = () => {
                 dangerouslySetInnerHTML={{ __html: formatContent(post.content) }}
               ></motion.div>
 
-              <div className="post-share-footer" style={{ marginTop: '50px', paddingTop: '30px', borderTop: '1px solid rgba(0, 232, 255, 0.25)' }}>
+              <div className="post-share-footer" style={{ marginTop: '50px', paddingTop: '30px', borderTop: '1px solid rgba(144, 224, 239, 0.25)' }}>
                 <h3 style={{ fontSize: '1.2rem', marginBottom: '20px' }}>Share this article:</h3>
                 <div className="share-links" style={{ display: 'flex', gap: '15px' }}>
                   <button className="share-icon" onClick={() => handleShare('twitter')} title="Share on Twitter" style={{ cursor: 'pointer', background: 'var(--bg-white)', border: '1px solid var(--accent-primary)', padding: '10px', borderRadius: '50%', color: 'var(--accent-primary)' }}><Twitter size={20} /></button>

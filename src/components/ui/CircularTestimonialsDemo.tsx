@@ -78,12 +78,12 @@ export const CircularTestimonialsDemo = () => {
         testimonials={testimonials}
         autoplay={true}
         colors={{
-          name: "#f7f7ff",
-          designation: "#f97316",
-          testimony: "#d1d5db",
-          arrowBackground: "#ea580c",
+          name: "#ffffff",
+          designation: "#90e0ef",
+          testimony: "#cbd5e1",
+          arrowBackground: "#90e0ef",
           arrowForeground: "#ffffff",
-          arrowHoverBackground: "#ffffff",
+          arrowHoverBackground: "#62b8cc",
         }}
       />
     </div>

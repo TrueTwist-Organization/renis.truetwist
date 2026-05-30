@@ -18,7 +18,7 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
       fallback={
         <div className="flex h-full w-full items-center justify-center bg-zinc-900/10">
           <span
-            className="inline-block h-10 w-10 animate-spin rounded-full border-4 border-orange-500/30 border-t-orange-500"
+            className="inline-block h-10 w-10 animate-spin rounded-full border-4 border-teal/30 border-t-teal"
             aria-hidden
           />
         </div>

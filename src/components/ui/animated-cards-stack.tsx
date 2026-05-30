@@ -311,9 +311,9 @@ export function ClientReviewsScroll({
                 incrementY={10}
                 incrementZ={10}
                 variant="light"
-                className="border border-orange-500/50 text-white backdrop-blur-2xl shadow-[0_0_80px_rgba(234,88,12,0.25)] transition-all duration-500"
+                className="border border-[#A981FF]/50 text-white backdrop-blur-2xl shadow-[0_0_80px_rgba(169,129,255,0.25)] transition-all duration-500"
                 style={{
-                  background: 'rgba(234, 88, 12, 0.25)',
+                  background: 'rgba(73, 26, 177, 0.4)',
                 }}
                 aria-labelledby={`review-${t.id}-name`}
                 aria-describedby={`review-${t.id}-quote`}
@@ -332,14 +332,14 @@ export function ClientReviewsScroll({
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
-                    className="absolute -inset-[50%] bg-[radial-gradient(circle_at_center,_rgba(234,88,12,0.5)_0%,_transparent_70%)] blur-[100px]"
+                    className="absolute -inset-[50%] bg-[radial-gradient(circle_at_center,_rgba(144, 224, 239,0.5)_0%,_transparent_70%)] blur-[100px]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-orange-900/10" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#90e0ef]/10 via-transparent to-[#e6f7fb]/50" />
                 </div>
 
                 <div className="relative z-10 flex size-full min-h-0 flex-col justify-between gap-5">
                   <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 text-center">
-                    <ReviewStars rating={t.rating} className="justify-center text-orange-500 drop-shadow-[0_0_8px_rgba(234,88,12,0.6)]" />
+                    <ReviewStars rating={t.rating} className="justify-center text-[#A981FF] drop-shadow-[0_0_8px_rgba(169,129,255,0.6)]" />
                     <blockquote
                       id={`review-${t.id}-quote`}
                       className="mx-auto line-clamp-6 w-[88%] text-base leading-relaxed text-white/90 md:text-lg font-medium italic"
@@ -348,10 +348,10 @@ export function ClientReviewsScroll({
                       "{t.text}"
                     </blockquote>
                   </div>
-                  <div className="flex w-full items-center gap-4 border-t border-orange-500/30 pt-5">
-                    <Avatar className="size-12 shrink-0 border-2 border-orange-500/50 shadow-[0_0_15px_rgba(234,88,12,0.3)]">
+                  <div className="flex w-full items-center gap-4 border-t border-[#90e0ef]/30 pt-5">
+                    <Avatar className="size-12 shrink-0 border-2 border-[#90e0ef]/50 shadow-[0_0_15px_rgba(144, 224, 239,0.3)]">
                       <AvatarImage src={t.poster} alt={`Portrait of ${t.name}`} />
-                      <AvatarFallback className="bg-orange-500/20 text-sm font-semibold text-orange-300">
+                      <AvatarFallback className="bg-[#90e0ef]/20 text-sm font-semibold text-[#62b8cc]">
                         {initials(t.name)}
                       </AvatarFallback>
                     </Avatar>
@@ -362,7 +362,7 @@ export function ClientReviewsScroll({
                       >
                         {t.name}
                       </span>
-                      <span className="block truncate text-sm font-medium text-orange-400/90 tracking-wide uppercase">{t.company}</span>
+                      <span className="block truncate text-sm font-medium text-[#D0BCFC] tracking-wide uppercase">{t.company}</span>
                     </div>
                   </div>
                 </div>

@@ -26,6 +26,37 @@ import './App.css';
 
 import { ParticleTextEffect } from './components/ParticleLoader';
 
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null, errorInfo: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error("ErrorBoundary caught an error", error, errorInfo);
+    this.setState({ errorInfo });
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: '20px', backgroundColor: '#500', color: 'white', minHeight: '100vh' }}>
+          <h1>React Application Crashed</h1>
+          <p>{this.state.error && this.state.error.toString()}</p>
+          <pre style={{ whiteSpace: 'pre-wrap', backgroundColor: '#300', padding: '10px' }}>
+            {this.state.errorInfo && this.state.errorInfo.componentStack}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const AppContent = () => {
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith('/admin');
@@ -53,7 +84,17 @@ const AppContent = () => {
   }
 
   return (
-    <ReactLenis root>
+    <ReactLenis
+      root
+      options={{
+        lerp: 0.1,
+        duration: 1.1,
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.4,
+        autoResize: true,
+      }}
+    >
       <ScrollToTop />
       <div className="app-container">
         <ThreeBackground />
@@ -86,7 +127,9 @@ const AppContent = () => {
 function App() {
   return (
     <Router>
-      <AppContent />
+      <ErrorBoundary>
+        <AppContent />
+      </ErrorBoundary>
     </Router>
   );
 }

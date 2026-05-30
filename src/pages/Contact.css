@@ -165,15 +165,15 @@
 }
 
 .map-overlay-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(15px);
+  background: rgba(8, 4, 20, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   padding: 35px 50px;
   border-radius: var(--radius-card);
-  box-shadow: var(--glow-primary-soft);
-  border: 1px solid rgba(var(--rgb-primary), 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(167, 139, 250, 0.2);
   text-align: center;
   z-index: 5;
-  color: var(--text-primary);
   position: relative;
   transition: all 0.3s ease;
 }
@@ -181,7 +181,7 @@
 .map-overlay-card:hover {
   border-color: var(--accent-primary);
   transform: translateY(-5px);
-  box-shadow: var(--glow-primary);
+  box-shadow: 0 15px 30px rgba(167, 139, 250, 0.2);
 }
 
 .map-overlay-card h3 {
@@ -194,7 +194,7 @@
 }
 
 .map-overlay-card p {
-  color: var(--text-primary);
+  color: #cbd5e1;
   font-weight: 500;
 }
 

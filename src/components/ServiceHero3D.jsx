@@ -32,14 +32,14 @@ const ServiceHero3D = () => {
       <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
         <ambientLight intensity={0.5} />
         <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={2} color="#a78bfa" />
-        <pointLight position={[-10, -10, -10]} intensity={1} color="#f97316" />
+        <pointLight position={[-10, -10, -10]} intensity={1} color="#90e0ef" />
         
-        <FloatingShape color="#f97316" position={[0, 0, 0]} speed={2} />
+        <FloatingShape color="#90e0ef" position={[0, 0, 0]} speed={2} />
         <group position={[2, 1, -2]}>
           <Float speed={3} rotationIntensity={1} floatIntensity={1}>
             <mesh>
               <octahedronGeometry args={[0.5, 0]} />
-              <meshStandardMaterial color="#ea580c" wireframe />
+              <meshStandardMaterial color="#62b8cc" wireframe />
             </mesh>
           </Float>
         </group>

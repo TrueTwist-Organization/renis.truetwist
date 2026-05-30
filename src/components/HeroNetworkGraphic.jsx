@@ -97,8 +97,8 @@ function BrainGlow() {
       <defs>
         <linearGradient id="hero-brain-grad" x1="30%" y1="0%" x2="70%" y2="100%">
           <stop offset="0%" stopColor="#fdba74" stopOpacity="0.95" />
-          <stop offset="45%" stopColor="#f97316" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#ea580c" stopOpacity="0.45" />
+          <stop offset="45%" stopColor="#9bf6ff" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#6bc8e8" stopOpacity="0.45" />
         </linearGradient>
         <filter id="hero-brain-glow" x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="2.2" result="blur" />
@@ -200,7 +200,7 @@ export default function HeroNetworkGraphic({ showBrain = true, showHud = true })
             <linearGradient id="hero-network-line-glow-ref" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#ffedd5" stopOpacity="0.35" />
               <stop offset="50%" stopColor="#fb923c" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#ea580c" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#6bc8e8" stopOpacity="0.55" />
             </linearGradient>
           </defs>
           {NODE_ITEMS.map(({ line }, i) => (

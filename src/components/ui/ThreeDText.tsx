@@ -95,7 +95,7 @@ export const ThreeDText: React.FC<ThreeDTextProps> = ({
                     }}
                     className={cn(
                       "inline-block",
-                      isHighlighted ? cn("text-orange-500", highlightClassName) : ""
+                      isHighlighted ? cn("text-teal", highlightClassName) : ""
                     )}
                     style={{
                       transformStyle: "preserve-3d",
@@ -114,7 +114,7 @@ export const ThreeDText: React.FC<ThreeDTextProps> = ({
         <motion.div
           className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{
-            background: `radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(234, 88, 12, 0.15) 0%, transparent 80%)`,
+            background: `radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(144, 224, 239, 0.15) 0%, transparent 80%)`,
             zIndex: -1,
             transform: "translateZ(-20px)",
           }}

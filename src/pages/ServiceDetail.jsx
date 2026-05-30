@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, ArrowRight, Sparkles as SparkleIcon } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ArrowRight, Cloud, Server, Database, Code2 } from 'lucide-react';
 import { servicesData } from '../data/servicesData.jsx';
 import { Canvas } from '@react-three/fiber';
 import { Float, Sparkles } from '@react-three/drei';
@@ -41,14 +41,7 @@ const ServiceDetail = () => {
               <ArrowLeft size={16} /> Back to Services
             </Link>
 
-            <motion.div
-              className="detail-icon-large"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
-              {service.icon}
-            </motion.div>
+
 
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -81,13 +74,13 @@ const ServiceDetail = () => {
                 <p className="sd-tech-label">Our Tech Stack</p>
                 <div className="sd-tech-grid">
                   {[
-                    { emoji: '⚛️', name: 'React',   color: '#61DAFB' },
-                    { emoji: '🟢', name: 'Node.js', color: '#68A063' },
-                    { emoji: '🐍', name: 'Python',  color: '#3776AB' },
-                    { emoji: '☁️', name: 'AWS',     color: '#FF9900' },
+                    { icon: <Code2 size={24} />,   name: 'React',   color: '#61DAFB' },
+                    { icon: <Server size={24} />,  name: 'Node.js', color: '#68A063' },
+                    { icon: <Database size={24} />,name: 'Python',  color: '#3776AB' },
+                    { icon: <Cloud size={24} />,   name: 'AWS',     color: '#FF9900' },
                   ].map((tech) => (
-                    <div key={tech.name} className="sd-tech-item">
-                      <span className="sd-tech-emoji">{tech.emoji}</span>
+                    <div key={tech.name} className="sd-tech-item" style={{ '--item-color': tech.color }}>
+                      <span className="sd-tech-icon" style={{ color: tech.color }}>{tech.icon}</span>
                       <span className="sd-tech-name" style={{ color: tech.color }}>{tech.name}</span>
                     </div>
                   ))}
@@ -206,7 +199,6 @@ const ServiceDetail = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                 >
-                  <SparkleIcon size={32} className="sidebar-icon-glow" />
                   <h3>Elevate your Project</h3>
                   <p>Ready to transform your vision into a reality? Let's build something extraordinary together.</p>
                   <Link to="/contact" className="btn-primary large w-100 mt-4">

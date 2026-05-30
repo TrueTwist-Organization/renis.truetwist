@@ -49,7 +49,7 @@ const FloatingCodeCube = ({ position, rotationSpeed }) => {
     <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
       <mesh ref={mesh} position={position}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#ea580c" wireframe transparent opacity={0.14} />
+        <meshStandardMaterial color="#62b8cc" wireframe transparent opacity={0.14} />
       </mesh>
     </Float>
   );

@@ -7,27 +7,49 @@
    ============================================= */
 
 /* ── Base hidden state ─────────────────────── */
-html.sr-ready .sr-scale {
+/* ── Base hidden states for slide-up content ─────────────────────── */
+html.sr-ready section:not(.hero) h1:not(.sr-skip):not([data-sr-visible]),
+html.sr-ready section:not(.hero) h2:not(.sr-skip):not([data-sr-visible]),
+html.sr-ready section:not(.hero) h3:not(.sr-skip):not([data-sr-visible]),
+html.sr-ready section:not(.hero) h4:not(.sr-skip):not([data-sr-visible]),
+html.sr-ready section:not(.hero) .section-header:not([data-sr-visible]),
+html.sr-ready section:not(.hero) p:not(.sr-skip):not([data-sr-visible]),
+html.sr-ready section:not(.hero) .btn-primary:not([data-sr-visible]),
+html.sr-ready section:not(.hero) .btn-outline:not([data-sr-visible]),
+html.sr-ready section:not(.hero) .btn-premium-outline:not([data-sr-visible]),
+html.sr-ready section:not(.hero) .home-team-cta-outline:not([data-sr-visible]),
+html.sr-ready .sr-up:not([data-sr-visible]) {
   opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(32px) !important;
+}
+
+/* ── Base transition definitions ────────────────────────── */
+html.sr-ready section:not(.hero) h1:not(.sr-skip),
+html.sr-ready section:not(.hero) h2:not(.sr-skip),
+html.sr-ready section:not(.hero) h3:not(.sr-skip),
+html.sr-ready section:not(.hero) h4:not(.sr-skip),
+html.sr-ready section:not(.hero) .section-header,
+html.sr-ready section:not(.hero) p:not(.sr-skip),
+html.sr-ready section:not(.hero) .btn-primary,
+html.sr-ready section:not(.hero) .btn-outline,
+html.sr-ready section:not(.hero) .btn-premium-outline,
+html.sr-ready section:not(.hero) .home-team-cta-outline,
+html.sr-ready .sr-up,
+html.sr-ready .sr-left,
+html.sr-ready .sr-right,
+html.sr-ready .sr-scale {
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
-/* ── Section headers: always visible ─────────── */
-.section-header {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* ── Direction variants ─────────────────────── */
+/* ── Direction / scale variants ─────────────────────── */
 html.sr-ready .sr-left:not([data-sr-visible]) {
   transform: translateX(-42px) !important;
+  opacity: 0;
 }
 html.sr-ready .sr-right:not([data-sr-visible]) {
   transform: translateX(42px) !important;
+  opacity: 0;
 }
 html.sr-ready .sr-scale:not([data-sr-visible]) {
   transform: scale(0.88) !important;
@@ -59,14 +81,12 @@ html.sr-ready [data-sr-visible] {
 .navbar .logo {
   animation: sr-nav-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
-.navbar .nav-item:nth-child(1) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both; }
-.navbar .nav-item:nth-child(2) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
-.navbar .nav-item:nth-child(3) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
-.navbar .nav-item:nth-child(4) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
-.navbar .nav-item:nth-child(5) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both; }
-.navbar .nav-item:nth-child(6) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }
-.navbar .nav-item:nth-child(7) { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
-.navbar .nav-cta-wrap           { animation: sr-nav-drop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both; }
+.navbar .nav-links-main {
+  animation: sr-nav-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.navbar .nav-cta-wrap {
+  animation: sr-nav-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
 
 /* ── Hero section: fade-up on page load ──────── */
 @keyframes sr-hero-rise {

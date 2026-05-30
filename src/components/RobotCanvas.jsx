@@ -15,12 +15,14 @@ const Robot = ({ ...props }) => {
   useEffect(() => {
     fbx.traverse((child) => {
       if (child.isMesh) {
-        child.material = new THREE.MeshStandardMaterial({
+        child.material = new THREE.MeshPhysicalMaterial({
           map: texture,
-          metalness: 0.9,
-          roughness: 0.1,
-          emissive: new THREE.Color('#00e8ff'),
-          emissiveIntensity: 0.1
+          metalness: 0.7,
+          roughness: 0.2,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+          emissive: new THREE.Color('#38bdf8'),
+          emissiveIntensity: 0.4
         });
       }
       
@@ -58,19 +60,19 @@ const Robot = ({ ...props }) => {
     }
 
     // 4. Neural Activity Flicker & Data Pulse
-    const pulseIntensity = Math.max(0, Math.sin(time * 0.8) * 2 - 1); 
-    const flicker = Math.random() > 0.98 ? 2 : 0; 
+    const pulseIntensity = Math.max(0, Math.sin(time * 1.2) * 2 - 1); 
+    const flicker = Math.random() > 0.95 ? 1.5 : 0; 
     
     fbx.traverse((child) => {
       if (child.isMesh && child.material) {
-        child.material.emissiveIntensity = 0.1 + pulseIntensity * 1.2 + flicker;
+        child.material.emissiveIntensity = 0.4 + pulseIntensity * 1.5 + flicker;
       }
     });
   });
 
   return (
     <group ref={group} {...props} dispose={null}>
-      <primitive object={fbx} scale={0.028} />
+      <primitive object={fbx} scale={0.035} />
     </group>
   );
 };
@@ -78,52 +80,42 @@ const Robot = ({ ...props }) => {
 const RobotCanvas = () => {
   return (
     <div className="robot-canvas-container" style={{ width: '100%', height: '100%' }}>
-      <Canvas dpr={[1, 2]} shadows gl={{ antialias: true, toneMapping: THREE.ReinhardToneMapping }}>
-        <PerspectiveCamera makeDefault position={[0, 0, 6]} fov={45} />
+      <Canvas dpr={[1, 2]} shadows gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.2 }}>
+        <PerspectiveCamera makeDefault position={[0, 0, 7]} fov={50} />
         
-        {/* Cinematic Lighting */}
-        <ambientLight intensity={0.4} />
-        <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={3} castShadow color="#00e8ff" />
-        <pointLight position={[-5, 5, -5]} color="#00e8ff" intensity={2} />
-        <rectAreaLight width={10} height={10} intensity={1} position={[0, 5, 0]} color="#00e8ff" />
+        {/* Cinematic High-Key Lighting */}
+        <ambientLight intensity={0.8} color="#ffffff" />
+        <spotLight position={[10, 15, 10]} angle={0.3} penumbra={1} intensity={4} castShadow color="#0ea5e9" />
+        <spotLight position={[-10, 5, -10]} angle={0.4} penumbra={1} intensity={3} color="#8b5cf6" />
+        <pointLight position={[0, 2, 5]} color="#ffffff" intensity={2} />
+        <rectAreaLight width={10} height={10} intensity={2} position={[0, 5, -5]} color="#38bdf8" />
         
         <Suspense fallback={null}>
-          <Environment preset="night" />
+          <Environment preset="city" />
           
           <Float 
-            speed={2.5} 
-            rotationIntensity={0.2} 
-            floatIntensity={1.5} 
-            floatingRange={[-0.2, 0.2]}
+            speed={3} 
+            rotationIntensity={0.5} 
+            floatIntensity={2} 
+            floatingRange={[-0.3, 0.3]}
           >
-            <Robot position={[0, -0.5, 0]} />
+            <Robot position={[0, -1, 0]} />
           </Float>
           
-          <Sparkles count={40} scale={6} size={1.5} speed={0.4} color="#00e8ff" opacity={0.6} />
-          <ContactShadows opacity={0.5} scale={12} blur={3} far={10} resolution={512} color="#000000" />
+          <Sparkles count={80} scale={8} size={2.5} speed={0.6} color="#0ea5e9" opacity={0.8} />
+          <ContactShadows opacity={0.3} scale={15} blur={2.5} far={10} resolution={512} color="#000000" />
           
           <EffectComposer disableNormalPass>
             <Bloom 
-              luminanceThreshold={0.2} 
+              luminanceThreshold={0.5} 
               mipmapBlur 
-              intensity={2} 
-              radius={0.3} 
+              intensity={1.5} 
+              radius={0.4} 
             />
           </EffectComposer>
         </Suspense>
       </Canvas>
       
-      <div className="robot-hud">
-        <div className="hud-corner top-left"></div>
-        <div className="hud-corner top-right"></div>
-        <div className="hud-corner bottom-left"></div>
-        <div className="hud-corner bottom-right"></div>
-        <div className="hud-scan-line"></div>
-        <div className="hud-status">
-          <span className="status-dot animate-pulse"></span>
-          <span className="status-text">NEURAL LINK: STABLE // ASSET LOADED</span>
-        </div>
-      </div>
     </div>
   );
 };

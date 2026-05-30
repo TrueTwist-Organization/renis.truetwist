@@ -1,0 +1,151 @@
+/* ═══════════════════════════════════════════════════════
+   GALAXY BACKGROUND — Cosmic space theme
+   ═══════════════════════════════════════════════════════ */
+
+.galaxy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.galaxy-stars-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ── Nebula Clouds ─────────────────────────────────── */
+.galaxy-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  animation: nebula-drift 25s ease-in-out infinite;
+}
+
+.galaxy-nebula--1 {
+  width: 600px;
+  height: 600px;
+  top: -10%;
+  left: -5%;
+  background: radial-gradient(ellipse at center,
+    rgba(139, 92, 246, 0.45) 0%,
+    rgba(109, 40, 217, 0.2) 40%,
+    transparent 70%);
+  animation-duration: 30s;
+}
+
+.galaxy-nebula--2 {
+  width: 500px;
+  height: 400px;
+  top: 30%;
+  right: -8%;
+  background: radial-gradient(ellipse at center,
+    rgba(59, 130, 246, 0.35) 0%,
+    rgba(99, 102, 241, 0.15) 45%,
+    transparent 70%);
+  animation-duration: 22s;
+  animation-delay: -8s;
+  animation-direction: reverse;
+}
+
+.galaxy-nebula--3 {
+  width: 450px;
+  height: 350px;
+  bottom: -5%;
+  left: 25%;
+  background: radial-gradient(ellipse at center,
+    rgba(236, 72, 153, 0.25) 0%,
+    rgba(168, 85, 247, 0.12) 45%,
+    transparent 70%);
+  animation-duration: 28s;
+  animation-delay: -14s;
+}
+
+/* ── Central Galaxy Core Glow ──────────────────────── */
+.galaxy-core-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120vw;
+  height: 60vh;
+  background: radial-gradient(ellipse 50% 40% at center,
+    rgba(139, 92, 246, 0.08) 0%,
+    rgba(99, 102, 241, 0.04) 30%,
+    transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  animation: core-pulse 12s ease-in-out infinite;
+}
+
+/* ── Dust Ring ─────────────────────────────────────── */
+.galaxy-dust-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  width: 140vw;
+  height: 30vh;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.03) 20%,
+    rgba(168, 85, 247, 0.06) 40%,
+    rgba(99, 102, 241, 0.04) 60%,
+    rgba(59, 130, 246, 0.03) 80%,
+    transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 50% at center, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at center, black 20%, transparent 70%);
+  opacity: 0.5;
+  animation: dust-rotate 60s linear infinite;
+  z-index: 0;
+}
+
+/* ── Animations ────────────────────────────────────── */
+@keyframes nebula-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(3%, -2%) scale(1.05);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-2%, 3%) scale(0.95);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate(1%, 1%) scale(1.02);
+    opacity: 0.38;
+  }
+}
+
+@keyframes core-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes dust-rotate {
+  from { transform: translate(-50%, -50%) rotate(-15deg); }
+  to { transform: translate(-50%, -50%) rotate(345deg); }
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .galaxy-nebula--1 { width: 350px; height: 350px; }
+  .galaxy-nebula--2 { width: 300px; height: 250px; }
+  .galaxy-nebula--3 { width: 280px; height: 220px; }
+  .galaxy-nebula { filter: blur(60px); opacity: 0.25; }
+}

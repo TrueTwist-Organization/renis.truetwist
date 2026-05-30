@@ -82,7 +82,7 @@ const Services = () => {
                   scale: 1.03,
                   rotateX: 2,
                   rotateY: 2,
-                  boxShadow: "0 20px 40px rgba(234, 88, 12, 0.15)"
+                  boxShadow: "0 20px 40px rgba(144, 224, 239, 0.15)"
                 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ 
@@ -93,13 +93,12 @@ const Services = () => {
                 }}
               >
                 <div className="sd-header">
-                  <div className="sd-icon">{service.icon}</div>
-                  <h2>{service.title}</h2>
+                  <h2 className="sr-skip">{service.title}</h2>
                 </div>
-                <p className="sd-desc">{service.desc}</p>
+                <p className="sd-desc sr-skip">{service.desc}</p>
                 
                 <div className="sd-benefits">
-                   <h4>Core Specializations:</h4>
+                   <h4 className="sr-skip">Core Specializations:</h4>
                    <ul className="sd-features">
                     {service.features.map((feat, idx) => (
                       <li key={idx}><CheckCircle2 size={16} className="icon-teal" /> {feat}</li>
@@ -108,8 +107,8 @@ const Services = () => {
                 </div>
 
                 <div className="sd-meta">
-                  <span className="sd-tag">Enterprise Ready</span>
-                  <span className="sd-tag">SLA Guaranteed</span>
+                  <span className="sd-tag" style={{ color: '#ffffff' }}>Enterprise Ready</span>
+                  <span className="sd-tag" style={{ color: '#ffffff' }}>SLA Guaranteed</span>
                 </div>
 
                 <Link to={`/services/${service.id}`} className="sd-link">Deep Dive Details <ArrowRight size={16} /></Link>
@@ -154,10 +153,10 @@ const Services = () => {
       {/* AI Recommendation Banner */}
       <section className="ai-recommendation cta-banner">
         <div className="container">
-          <div className="cta-content text-center" style={{ color: 'var(--cyan)' }}>
+          <div className="cta-content text-center">
             <Cpu size={56} className="icon-teal mb-4 mx-auto" style={{ margin: '0 auto 20px', display: 'block' }} />
-            <h2 style={{ color: 'var(--cyan)', fontSize: '2.5rem' }}>Ready to twist the future?</h2>
-            <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '800px', margin: '0 auto 30px' }}>
+            <h2 style={{ color: 'var(--text-primary)', fontSize: '2.5rem' }}>Ready to twist the future?</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', maxWidth: '800px', margin: '0 auto 30px' }}>
               Our adaptive AI models can help predict project timelines and resource requirements for your specific use-case.
             </p>
             <Link to="/contact" className="btn-primary large" style={{ display: 'inline-flex' }}>Connect With Experts <ArrowRight size={18} /></Link>

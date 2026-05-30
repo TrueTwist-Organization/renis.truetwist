@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Facebook, Twitter, Linkedin, Instagram, Plus } from 'lucide-react';
 import logo from '../assets/logo.png';
+import { OceanFishCanvas } from './HomePageSections';
 import './Footer.css';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   const handleNewsletter = (e) => {
     e.preventDefault();
@@ -15,11 +18,11 @@ const Footer = () => {
   };
 
   return (
-    <footer className="footer">
-      <div className="container footer-grid">
+    <footer className={`footer${isHomePage ? ' footer--home' : ''} relative overflow-hidden`}>
+      <div className="container footer-grid relative z-10">
         <div className="footer-col brand-col">
           <Link to="/" className="footer-logo">
-            <img src={logo} alt="TRUE TRUST" />
+            <img src={logo} alt="TRUE TWIST" />
           </Link>
           <p className="footer-desc">
             Innovative IT solutions — software, cloud, AI, and design for teams that want to ship with confidence.
@@ -86,7 +89,7 @@ const Footer = () => {
       <div className="footer-bottom">
         <div className="container bottom-content">
           <p>
-            &copy; {new Date().getFullYear()} True Trust. All rights reserved. | 
+            &copy; {new Date().getFullYear()} True Twist. All rights reserved. | 
             Designed by <a href="https://truetwist.in/" target="_blank" rel="noopener noreferrer" className="footer-attribution-link">TrueTwist</a>
           </p>
           <div className="bottom-links">

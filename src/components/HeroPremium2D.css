@@ -129,11 +129,11 @@
   animation: core-pulse 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.ring-2 {
+.pulse-ring.ring-2 {
   animation-delay: 1.3s;
 }
 
-.ring-3 {
+.pulse-ring.ring-3 {
   animation-delay: 2.6s;
 }
 

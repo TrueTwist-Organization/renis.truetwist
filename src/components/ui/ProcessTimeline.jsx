@@ -8,11 +8,11 @@ import {
 } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const processCardVariants = cva("flex border backdrop-blur-lg transition-colors", {
+const processCardVariants = cva("flex border transition-colors", {
   variants: {
     variant: {
       orange:
-        "flex border text-slate-50 border-orange-500/40 backdrop-blur-2xl bg-gradient-to-br from-[rgba(234,88,12,0.15)_40%] to-[rgba(234,88,12,0.25)_120%] hover:bg-[rgba(234,88,12,0.2)]",
+        "flex border text-slate-50 border-teal/40 bg-[#0B1120] hover:bg-slate-900",
       light: "shadow",
     },
     size: {

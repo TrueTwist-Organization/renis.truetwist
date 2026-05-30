@@ -20,7 +20,7 @@ const ReviewStars = ({ rating }: { rating: number }) => {
       {[...Array(5)].map((_, i) => (
         <svg
           key={i}
-          className={cn("size-3 md:size-4", i < Math.floor(rating) ? "text-orange-500" : "text-stone-700")}
+          className={cn("size-3 md:size-4", i < Math.floor(rating) ? "text-teal" : "text-stone-700")}
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -119,7 +119,7 @@ const ReviewArcCard = ({ item, index, total, morphValue, rotateValue, parallaxVa
     >
       <div
         className={cn(
-          'flex flex-col h-full w-full p-4 md:p-8 rounded-3xl border border-orange-500/30 bg-orange-500/10 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden transition-all duration-500 group-hover:bg-orange-500/20 group-hover:border-orange-500/50 group-hover:shadow-[0_40px_100px_rgba(234,88,12,0.2)]',
+          'flex flex-col h-full w-full p-4 md:p-8 rounded-3xl border border-teal/30 bg-teal/10 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden transition-all duration-500 group-hover:bg-teal/20 group-hover:border-teal/50 group-hover:shadow-[0_40px_100px_rgba(144, 224, 239,0.2)]',
         )}
       >
         <div className="relative z-10 flex flex-col h-full justify-between gap-4">
@@ -130,16 +130,16 @@ const ReviewArcCard = ({ item, index, total, morphValue, rotateValue, parallaxVa
             </blockquote>
           </div>
           
-          <div className="flex items-center gap-4 border-t border-orange-500/20 pt-4">
-            <Avatar className="size-10 md:size-12 border-2 border-orange-500/50 shadow-xl">
+          <div className="flex items-center gap-4 border-t border-teal/20 pt-4">
+            <Avatar className="size-10 md:size-12 border-2 border-teal/50 shadow-xl">
               <AvatarImage src={item.poster} alt={item.name} />
-              <AvatarFallback className="bg-orange-500/20 text-orange-300">
+              <AvatarFallback className="bg-teal/20 text-mint">
                 {item.name[0]}
               </AvatarFallback>
             </Avatar>
             <div className="text-left min-w-0">
               <p className="font-bold text-white text-base md:text-xl truncate drop-shadow-sm">{item.name}</p>
-              <p className="text-[10px] md:text-xs font-bold text-orange-400 uppercase tracking-widest truncate">{item.company}</p>
+              <p className="text-[10px] md:text-xs font-bold text-mint uppercase tracking-widest truncate">{item.company}</p>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ const ReviewArcCard = ({ item, index, total, morphValue, rotateValue, parallaxVa
               opacity: [0.3, 0.7, 0.3],
             }}
             transition={{ duration: 6, repeat: Infinity }}
-            className="absolute -inset-20 bg-[radial-gradient(circle_at_center,_rgba(234,88,12,0.5)_0%,_transparent_70%)] blur-3xl"
+            className="absolute -inset-20 bg-[radial-gradient(circle_at_center,_rgba(144, 224, 239,0.5)_0%,_transparent_70%)] blur-3xl"
           />
         </div>
       </div>

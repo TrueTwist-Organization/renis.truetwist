@@ -24,8 +24,8 @@ const InsightCardContent = ({ item, isHoverable = true }: { item: InsightDialogI
       to={href}
       className={cn(
         'insight-card-premium group flex w-full h-[420px] flex-col overflow-hidden transition-all duration-500 rounded-3xl border border-white/10 bg-[#101012]/80 backdrop-blur-2xl shadow-2xl',
-        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500',
-        isHoverable && 'hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_-10px_rgba(234,88,12,0.3)]'
+        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal',
+        isHoverable && 'hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_-10px_rgba(144, 224, 239,0.3)]'
       )}
     >
       <div className="relative h-1/2 overflow-hidden">
@@ -38,7 +38,7 @@ const InsightCardContent = ({ item, isHoverable = true }: { item: InsightDialogI
         <div className="absolute inset-0 bg-gradient-to-t from-[#101012] via-transparent to-transparent opacity-80" />
         <div className="absolute top-4 left-4 flex flex-wrap gap-2">
           {item.tags.map((tag: string) => (
-            <span key={tag} className="rounded-full bg-orange-500/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-400 backdrop-blur-md ring-1 ring-orange-500/30">
+            <span key={tag} className="rounded-full bg-teal/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-mint backdrop-blur-md ring-1 ring-teal/30">
               {tag}
             </span>
           ))}
@@ -46,12 +46,12 @@ const InsightCardContent = ({ item, isHoverable = true }: { item: InsightDialogI
       </div>
       <div className="relative flex flex-grow flex-col justify-between p-6">
         <div className="text-left">
-          <h3 className="text-lg md:text-xl font-bold text-white transition-colors group-hover:text-orange-400 line-clamp-2">{item.title}</h3>
+          <h3 className="text-lg md:text-xl font-bold text-white transition-colors group-hover:text-mint line-clamp-2">{item.title}</h3>
           <p className="mt-3 line-clamp-3 text-xs md:text-sm leading-relaxed text-stone-400 group-hover:text-stone-300">{item.description}</p>
         </div>
         <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-4">
-          <span className="text-xs font-bold text-orange-500/80 uppercase tracking-widest">Read Article</span>
-          <Plus className="h-5 w-5 text-orange-400" />
+          <span className="text-xs font-bold text-teal/80 uppercase tracking-widest">Read Article</span>
+          <Plus className="h-5 w-5 text-mint" />
         </div>
       </div>
 

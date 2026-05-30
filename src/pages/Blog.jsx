@@ -88,7 +88,7 @@ const Blog = () => {
     <div className="blog-page">
       <section className="page-header" style={{
         backgroundColor: 'var(--bg-light)',
-        backgroundImage: "linear-gradient(to right, rgba(5, 5, 5, 0.9), rgba(14, 14, 14, 0.88)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop')",
+        backgroundImage: "linear-gradient(to right, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
@@ -122,6 +122,37 @@ const Blog = () => {
             
             {/* Main Articles Area */}
             <div className="articles-area">
+              
+              {/* Horizontal Category Filter for Mobile View */}
+              <div className="mobile-categories-filter">
+                <div className="marquee-wrapper">
+                  <ul className="mobile-category-list">
+                    {categories.map(cat => (
+                      <li key={cat.name}>
+                        <button 
+                          className={`cat-link ${activeCategory === cat.name ? 'active' : ''}`}
+                          onClick={() => setActiveCategory(cat.name)}
+                        >
+                          {cat.name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="mobile-category-list" aria-hidden="true">
+                    {categories.map(cat => (
+                      <li key={cat.name + '-dup'}>
+                        <button 
+                          className={`cat-link ${activeCategory === cat.name ? 'active' : ''}`}
+                          onClick={() => setActiveCategory(cat.name)}
+                        >
+                          {cat.name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
               <AnimatePresence mode="wait">
                 {filteredPosts.length > 0 ? (
                   <motion.div 
@@ -148,8 +179,8 @@ const Blog = () => {
                             <span><User size={14} /> {featuredPost.author}</span>
                           </div>
                         </div>
-                        <h2><Link to={`/blog/${featuredPost.id}`}>{featuredPost.title}</Link></h2>
-                        <p>{featuredPost.excerpt}</p>
+                        <h2 className="sr-skip"><Link to={`/blog/${featuredPost.id}`}>{featuredPost.title}</Link></h2>
+                        <p className="sr-skip">{featuredPost.excerpt}</p>
                         <div className="post-footer">
                           <Link to={`/blog/${featuredPost.id}`} className="read-more">Read Full Article <ArrowRight size={16} /></Link>
                           <button className="share-btn" onClick={() => handleShare(featuredPost)} title="Share this article"><Share2 size={18} /></button>
@@ -175,8 +206,8 @@ const Blog = () => {
                             <span className="post-category">{post.category}</span>
                             <button className="share-btn-small" onClick={(e) => { e.preventDefault(); handleShare(post); }} title="Share" style={{ background: 'none', border: 'none', color: 'var(--accent-teal)', cursor: 'pointer' }}><Share2 size={16} /></button>
                           </div>
-                          <h3><Link to={`/blog/${post.id}`}>{post.title}</Link></h3>
-                          <p className="excerpt-small">{post.excerpt}</p>
+                          <h3 className="sr-skip"><Link to={`/blog/${post.id}`}>{post.title}</Link></h3>
+                          <p className="excerpt-small sr-skip">{post.excerpt}</p>
                           <div className="post-details small">
                             <span>{post.date}</span> • <span>{post.author}</span>
                           </div>
